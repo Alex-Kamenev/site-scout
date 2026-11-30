@@ -1,35 +1,36 @@
-# Site Scout engineering roadmap
+# Engineering roadmap
 
-This roadmap covers work proposed after the current [reviewer demo](README.md). See [architecture and deployment](docs/architecture.md) for the working system and how to publish it.
+[Back to the README](README.md) · [Current architecture](docs/architecture.md)
 
-## 1. Automate the reviewer journey
+## Today
 
-Run the existing [release checks](README.md#release-checks) on pull requests. Serve the bundled `dist/` fixtures in CI and repeat the smoke check against the candidate deployment. Add a browser case for the full storefront flow.
+Cloudflare Pages serves a single Richmond-area bundle. Data imports and checks run offline. The browser handles scoring, comparisons, and locally saved test results. Releases are uploaded manually and checked at the [public URL](https://site-scout-richmond.pages.dev/).
 
-**Pass when** the intro fades into the app, Escape dismisses it, and reduced motion bypasses it. With the default coffee shop, half-mile radius, and $3,500 budget, Stonewall leads before search and Belmont leads after it. Choose both storefronts, enter a lease quote and charges, and confirm that rent comes out once. Save two paid-preorder counts and check the recommendation. Removing street geometry, places, or the lease file should preserve the parts of the flow that still have data.
+## What I'd add, in order
 
-## 2. Publish a versioned snapshot and rehearse rollback
+| Trigger | Change | How I'd verify it |
+| --- | --- | --- |
+| Frequent releases | Run the [release checks](docs/release.md) in CI, then smoke the candidate URL and run the storefront flow in a browser. | The comparison reproduces the reference result. A broken route, malformed snapshot, or lost selection blocks the release. |
+| Regular source refreshes | Publish immutable files by market and release. Put source date, size, schema version, and checksum in a manifest. Keep a pointer to the current passing release. | A bad snapshot stays unpublished. Rollback restores a matching set of pages and data. Alert on failed production probes and stale sources. |
+| More markets or slower devices | Load only the selected market's data. Cache public results by release, market, business type, and radius. Split map data by view only if download or pan measurements justify it. | Measure cold and warm loads on a laptop and a mid-range phone. Track time to a usable map and pan and filter latency. Check modeled travel against a sample of independent routes before a new market launches. |
+| Demand for shared plans | Keep maps on the CDN. Add managed sign-in, a stateless API behind a load balancer, and Postgres with bounded connection pools. Run imports in a background queue with retries keyed by source and release. | Load-test API latency, failures, and DB connection use. Test owner isolation, session expiry, revocation, duplicate count writes, and deletion. |
 
-Add a release manifest with the source commit, schema and release IDs, and each dataset's path, source, date, size, and SHA-256. Publish it with an immutable bundle. Set a freshness window per source and identify who reviews the next update. Keep the previous passing release available for rollback.
+## If shared plans are needed
 
-**Pass when** the explorer, brief, and Build notes all load the same release. A missing or mismatched required file blocks publication. A stale source is identified by name and date. Restoring the previous bundle reproduces its comparison results.
+```mermaid
+flowchart LR
+    Sources[Scheduled imports] --> Queue[Import queue]
+    Queue --> Validation[Validate a market release]
+    Validation --> CDN[Versioned map and data on CDN]
+    CDN --> Browser[Site Scout]
+    Browser -->|Save or share a plan| LB[Load balancer]
+    LB --> API[Stateless API]
+    Identity[Managed identity] --> API
+    API --> DB[Postgres with bounded connections]
+```
 
-## 3. Measure the pilot before expanding
+Keep private records out of shared caches. Check ownership in the API and database. Log request IDs and timings without customer inputs. Add retention and deletion before collecting account data.
 
-Measure time to a usable map, download size, and pan, filter, and comparison latency on a laptop and a mid-range phone. Use the existing heat-grid benchmark to compare calculations and isolate slow computation. Measure a cold and warm cache before setting a transfer or responsiveness budget.
+## Before predicting business outcomes
 
-If a second market exceeds the loader or performance limits, publish a self-contained bundle per market. Keep shared calculation keys tied to an explicit release, market, business type, and radius.
-
-**Pass when** loading one market fetches only its own data and meets the pilot budget. The Richmond release still reproduces its pinned ranks. Before another market uses travel-based ranking, compare a predefined sample of modeled trips with independent routes and report coverage and error.
-
-## 4. Add accounts when people need shared plans
-
-Start when pilot users regularly need to recover or share scenarios across devices. Follow the proposed [accounts design](docs/architecture.md#accounts-and-shared-plans). Save the owner, market, release ID, and assumptions with each scenario. Use an idempotent write keyed by scenario and date for aggregate counts.
-
-**Pass when** two test users cannot read or edit each other's records through either the API or database policy. Test session expiry, revocation, a repeated count write, and deletion of a scenario with its observations. Size the service and connection pool against load-test evidence.
-
-## 5. Validate predictions before publishing them
-
-Begin when there are authorized outcomes tied to a defined group of storefronts. Pick an outcome such as 12-month survival and use inputs available when each owner made the decision. Compare with a simple local industry baseline on held-out periods and markets.
-
-**Pass when** the model meets predeclared accuracy, calibration, and coverage targets. Report sample size and uncertainty by business category and market. Keep the screening index where data is too sparse.
+Collect authorized, dated outcomes and reconstruct what was known when each owner chose a location. Test against a simple local baseline on later time periods and other markets. Publish uncertainty and coverage before treating any score as a probability.
