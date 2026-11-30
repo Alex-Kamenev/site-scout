@@ -6,8 +6,8 @@ I built Site Scout for Valid's take-home. It helps a small business owner compar
 
 ## Try it in two minutes
 
-1. Start at [Jackson Ward](https://site-scout-richmond.pages.dev/?resume=1&storefront=clay#selection) with the coffee shop example and a half-mile radius.
-2. Choose **Compare this storefront** and set **Space B** to **Belmont on Broad, Suite J**. Compare mapped competitors, base rent, and what the example sales leave for other bills.
+1. [Open the comparison with Jackson Ward selected](https://site-scout-richmond.pages.dev/?storefront=clay#sales-mix).
+2. Set **Space B** to **Belmont on Broad, Suite J**. Compare nearby coffee shops, estimated rent, and what the example sales leave for other bills.
 3. Change an order or lease estimate, then choose **Plan a test** for the space you want to investigate.
 
 ## Run locally

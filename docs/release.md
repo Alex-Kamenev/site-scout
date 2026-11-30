@@ -47,7 +47,7 @@ python scripts/smoke.py https://site-scout-richmond.pages.dev/ --verify-headers
 | Search data | The Trends JSON contains city-level indices. |
 | Production headers | `--verify-headers` checks every response against [`dist/_headers`](../dist/_headers), including the content security policy. |
 | Browser entry | Open the [homepage](https://site-scout-richmond.pages.dev/) in a fresh session and confirm it reaches the map. Check **Replay with sound** on a browser that permits playback. |
-| Browser comparison | Open [Jackson Ward](https://site-scout-richmond.pages.dev/?resume=1&storefront=clay#selection) in a fresh session. Choose **Compare this storefront** and set Space B to Belmont. In the current coffee shop example, the **Left after base rent** row reads $3,582 and $4,827. Belmont leads by $1,245. |
+| Browser comparison | From the homepage, select Jackson Ward in **Shortlist storefronts** and choose **Compare this storefront**. The [comparison shortcut](https://site-scout-richmond.pages.dev/?storefront=clay#sales-mix) should also open with Jackson Ward as Space A in a fresh tab. Set Space B to Belmont. In the current coffee shop example, the **Left after base rent** row reads $3,582 and $4,827. Belmont leads by $1,245. |
 | Browser return | Open Belmont's test plan, then follow **Back to sales comparison**. Confirm the two spaces and result are restored. |
 
 [`scripts/smoke.py`](../scripts/smoke.py) prints a line for each passing URL and exits on the first failure. The browser steps exercise JavaScript and session behavior separately.
