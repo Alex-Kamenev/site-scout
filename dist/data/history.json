@@ -1,0 +1,239 @@
+{
+  "years": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "city": "Richmond city, Virginia",
+  "localSource": "https://www.bls.gov/cew/additional-resources/open-data/home.htm",
+  "cohortYear": 2021,
+  "cohortThrough": 2026,
+  "recentCohortYear": 2025,
+  "localEvents": {
+    "year": 2026,
+    "checked": "2026-11-29",
+    "records": [
+      {
+        "id": "sleepover-coffee-2026",
+        "types": ["coffee"],
+        "status": "opened",
+        "date": "2026-10-30",
+        "dateKind": "event",
+        "name": "Sleepover Coffee",
+        "address": "1003 N. 25th St.",
+        "source": "https://richmondmagazine.com/restaurants-in-richmond/food-news/oct-29-nov-4-2026/",
+        "publisher": "Richmond Magazine",
+        "note": "Shares its Church Hill storefront with Fable Flowers."
+      },
+      {
+        "id": "collective-cup-2026",
+        "types": ["coffee"],
+        "status": "opened",
+        "date": "2026-10-26",
+        "dateKind": "event",
+        "name": "The Collective Cup",
+        "address": "104 N. 19th St.",
+        "source": "https://www.12onyourside.com/2026/10/26/new-shockoe-bottom-coffee-shop-support-local-recovery-nonprofit/",
+        "publisher": "WWBT",
+        "note": "Grand opening and ribbon cutting in Shockoe Bottom."
+      },
+      {
+        "id": "lucky-af-forest-hill-2026",
+        "types": ["sushi", "restaurant"],
+        "status": "opened",
+        "date": "2026-10-13",
+        "dateKind": "event",
+        "name": "Lucky AF (Forest Hill)",
+        "address": "4701 Forest Hill Ave.",
+        "source": "https://www.axios.com/local/richmond/2026/10/12/lucky-af-forest-hill-sushi-restaurant-opening-date-menu",
+        "publisher": "Axios Richmond"
+      },
+      {
+        "id": "starbucks-fan-2026",
+        "types": ["coffee"],
+        "status": "closed",
+        "date": "2026-09-26",
+        "dateKind": "event",
+        "name": "Starbucks (The Fan)",
+        "address": "400 N. Robinson St.",
+        "source": "https://www.wtvr.com/news/local-news/richmond-area-starbucks-shutter-sept-28-2026",
+        "publisher": "WTVR",
+        "note": "Last day of service at this location."
+      },
+      {
+        "id": "bliss-cafe-2026",
+        "types": ["coffee"],
+        "status": "opened",
+        "date": "2026-09",
+        "dateKind": "event",
+        "name": "Bliss Cafe",
+        "address": "3400 Semmes Ave.",
+        "source": "https://www.axios.com/local/richmond/2026/09/11/new-south-richmond-coffee-bliss-cafe-beignets",
+        "publisher": "Axios Richmond",
+        "note": "The coffee truck opened a permanent café inside Zombie Pizza."
+      },
+      {
+        "id": "assantes-pizza-2026",
+        "types": ["pizza"],
+        "status": "closed",
+        "date": "2026-08-27",
+        "dateKind": "reported",
+        "name": "Assante’s Pizza",
+        "address": "1845 W. Broad St.",
+        "source": "https://richmondmagazine.com/restaurants-in-richmond/food-news/aug-27-sept-2-2026/",
+        "publisher": "Richmond Magazine"
+      },
+      {
+        "id": "pizzeria-delores-2026",
+        "types": ["pizza"],
+        "status": "opened",
+        "date": "2026-08-21",
+        "dateKind": "event",
+        "name": "Pizzeria Delores",
+        "address": "3001 W. Clay St.",
+        "source": "https://richmondmagazine.com/restaurants-in-richmond/food-news/pizzeria-delores/",
+        "publisher": "Richmond Magazine",
+        "note": "The pizza pop-up opened a permanent shop in Scott’s Addition."
+      },
+      {
+        "id": "africanne-on-main-2026",
+        "types": ["restaurant"],
+        "status": "closed",
+        "date": "2026-06-27",
+        "dateKind": "event",
+        "name": "Africanne on Main",
+        "address": "1102 W. Main St.",
+        "source": "https://www.wtvr.com/news/local-news/richmond/ida-mamusu-africanne-on-main-closed-june-27-2026",
+        "publisher": "WTVR"
+      },
+      {
+        "id": "pis-coffee-2026",
+        "types": ["coffee"],
+        "status": "opened",
+        "date": "2026-06-24",
+        "dateKind": "event",
+        "name": "Pi’s Coffee",
+        "address": "123 E. Main St.",
+        "source": "https://www.artefice.cafe/guides/pis-coffee-richmond-opens-with-indian-coffee-only",
+        "publisher": "Artefice",
+        "note": "The coffee truck opened its first permanent café."
+      },
+      {
+        "id": "bennys-scotts-addition-2026",
+        "types": ["pizza"],
+        "status": "opened",
+        "date": "2026-06",
+        "dateKind": "event",
+        "name": "Benny’s Pizza (Scott’s Addition)",
+        "address": "2943 W. Marshall St.",
+        "source": "https://www.axios.com/local/richmond/2026/07/09/bennys-pizza-scotts-addition-opens-richmond",
+        "publisher": "Axios Richmond",
+        "note": "The chain’s second Richmond location."
+      },
+      {
+        "id": "sarah-and-co-2026",
+        "types": ["coffee"],
+        "status": "opened",
+        "date": "2026-06",
+        "dateKind": "event",
+        "name": "Sarah & Co. Café",
+        "address": "2600 E. Nine Mile Road",
+        "source": "https://pressroom.virginia.org/whatsnew2026/where-to-eat-drink-in-virginia-in-2026/",
+        "publisher": "Virginia Tourism"
+      },
+      {
+        "id": "secrets-cocktail-garden-2026",
+        "types": ["bar"],
+        "status": "opened",
+        "date": "2026-06",
+        "dateKind": "event",
+        "name": "Secrets Cocktail Garden",
+        "address": "16 E. Marshall St.",
+        "source": "https://styleweekly.com/august-forkcast/",
+        "publisher": "Style Weekly"
+      },
+      {
+        "id": "nomu-ramen-2026",
+        "types": ["ramen", "restaurant"],
+        "status": "opened",
+        "date": "2026-05-29",
+        "dateKind": "reported",
+        "name": "Nomu Ramen",
+        "address": "2925 W. Cary St.",
+        "source": "https://www.styleweekly.com/hot-and-heavy/",
+        "publisher": "Style Weekly"
+      },
+      {
+        "id": "peaberry-coffeehouse-2026",
+        "types": ["coffee"],
+        "status": "opened",
+        "date": "2026-03",
+        "dateKind": "event",
+        "name": "Peaberry Coffeehouse",
+        "address": "1301 N. 32nd St.",
+        "source": "https://www.axios.com/local/richmond/2026/03/31/new-coffee-shop-church-hill-peaberry-coffeehouse",
+        "publisher": "Axios Richmond",
+        "note": "Began serving customers with soft-opening hours."
+      }
+    ]
+  },
+  "local": {
+    "coffee": {
+      "label": "Snack and nonalcoholic beverage bars",
+      "counts": [
+        42,
+        47,
+        51,
+        57
+      ]
+    },
+    "restaurant": {
+      "label": "Restaurants and other eating places",
+      "counts": [
+        586,
+        587,
+        581,
+        589
+      ]
+    },
+    "salon": {
+      "label": "Barber shops and beauty salons",
+      "counts": [
+        103,
+        104,
+        105,
+        106
+      ]
+    },
+    "bar": {
+      "label": "Drinking places serving alcohol",
+      "counts": [
+        3,
+        5,
+        3,
+        3
+      ]
+    }
+  },
+  "national": {
+    "food": {
+      "label": "Accommodation and food services",
+      "oneYear": 86.6,
+      "fiveYears": 56.3,
+      "opened": 43571,
+      "recentOpened": 57149,
+      "recentOneYear": 85.3,
+      "source": "https://www.bls.gov/bdm/us_age_naics_72_table7.txt"
+    },
+    "services": {
+      "label": "Other services except public administration",
+      "oneYear": 83.3,
+      "fiveYears": 55.4,
+      "opened": 43039,
+      "recentOpened": 49773,
+      "recentOneYear": 82.4,
+      "source": "https://www.bls.gov/bdm/us_age_naics_81_table7.txt"
+    }
+  }
+}

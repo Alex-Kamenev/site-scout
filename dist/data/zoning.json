@@ -1,0 +1,293 @@
+{
+  "checked": "2026-11-29",
+  "listings": {
+    "raven": {
+      "jurisdiction": "City of Richmond",
+      "address": "1700 E Broad St",
+      "parcelId": "E0000185027",
+      "district": "B-5",
+      "match": "address",
+      "source": "https://cor.maps.arcgis.com/apps/instant/basic/index.html?appid=c449cc3ec1df41c79bb904e8da055e2a",
+      "recordSource": "https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/ZoningDistricts/FeatureServer/0/query?f=json&outFields=Name%2COrdinance%2CConditional&returnGeometry=false&objectIds=185",
+      "reviewSource": "https://www.rva.gov/planning-development-review/zoning-administration",
+      "ordinanceSource": "https://richmondva.legistar.com/ViewReport.ashx?Extra=WithText&GID=387&GUID=4ECE02EB-71AD-4F5D-89A2-C2FD9BF68106&ID=7020120&M=R&N=Master#page=94",
+      "ordinanceSection": "30-442.1",
+      "case": null,
+      "addressPoint": [
+        -77.42573191,
+        37.53614609
+      ],
+      "siteNote": null,
+      "uses": {
+        "coffee": "listed",
+        "restaurant": "listed",
+        "salon": "listed",
+        "pizza": "listed",
+        "sushi": "listed",
+        "ramen": "listed",
+        "bar": "extra-check"
+      },
+      "useNotes": {
+        "coffee": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "restaurant": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "salon": "The district lists beauty salons. Ask the city to confirm the suite.",
+        "pizza": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "sushi": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "ramen": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "bar": "Ask whether the city would classify your business as a restaurant, bar or nightclub. Give them your planned hours and whether you\u2019ll have live entertainment."
+      }
+    },
+    "belmont": {
+      "jurisdiction": "City of Richmond",
+      "address": "4010 W Broad St",
+      "parcelId": "N0001940004",
+      "district": "TOD-1",
+      "match": "address",
+      "source": "https://cor.maps.arcgis.com/apps/instant/basic/index.html?appid=c449cc3ec1df41c79bb904e8da055e2a",
+      "recordSource": "https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/ZoningDistricts/FeatureServer/0/query?f=json&outFields=Name%2COrdinance%2CConditional&returnGeometry=false&objectIds=40",
+      "reviewSource": "https://www.rva.gov/planning-development-review/zoning-administration",
+      "ordinanceSource": "https://richmondva.legistar.com/ViewReport.ashx?Extra=WithText&GID=387&GUID=4ECE02EB-71AD-4F5D-89A2-C2FD9BF68106&ID=7020120&M=R&N=Master#page=155",
+      "ordinanceSection": "30-457.2",
+      "case": null,
+      "addressPoint": [
+        -77.48178742,
+        37.5723241
+      ],
+      "siteNote": null,
+      "uses": {
+        "coffee": "listed",
+        "restaurant": "listed",
+        "salon": "listed",
+        "pizza": "listed",
+        "sushi": "listed",
+        "ramen": "listed",
+        "bar": "extra-check"
+      },
+      "useNotes": {
+        "coffee": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "restaurant": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "salon": "The district lists beauty salons. Ask the city to confirm the suite.",
+        "pizza": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "sushi": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "ramen": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "bar": "Ask whether the city would classify your business as a restaurant, bar or nightclub. Give them your planned hours and whether you\u2019ll have live entertainment."
+      }
+    },
+    "clay": {
+      "jurisdiction": "City of Richmond",
+      "address": "300 W Clay St",
+      "parcelId": "N0000182012",
+      "district": "B-1",
+      "match": "address",
+      "source": "https://cor.maps.arcgis.com/apps/instant/basic/index.html?appid=c449cc3ec1df41c79bb904e8da055e2a",
+      "recordSource": "https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/ZoningDistricts/FeatureServer/0/query?f=json&outFields=Name%2COrdinance%2CConditional&returnGeometry=false&objectIds=11",
+      "reviewSource": "https://www.rva.gov/planning-development-review/zoning-administration",
+      "ordinanceSource": "https://richmondva.legistar.com/ViewReport.ashx?Extra=WithText&GID=387&GUID=4ECE02EB-71AD-4F5D-89A2-C2FD9BF68106&ID=7020120&M=R&N=Master#page=56",
+      "ordinanceSection": "30-434.1",
+      "case": null,
+      "addressPoint": [
+        -77.44309954,
+        37.54915418
+      ],
+      "siteNote": "If you plan to change the sign or exterior, ask whether the Jackson Ward historic district rules apply.",
+      "uses": {
+        "coffee": "extra-check",
+        "restaurant": "extra-check",
+        "salon": "listed",
+        "pizza": "extra-check",
+        "sushi": "extra-check",
+        "ramen": "extra-check",
+        "bar": "extra-check"
+      },
+      "useNotes": {
+        "coffee": "B-1 lists indoor restaurants without live entertainment. Send the city your floor plan and ask whether it fits the rules.",
+        "restaurant": "B-1 lists indoor restaurants without live entertainment. Send the city your floor plan and ask whether it fits the rules.",
+        "salon": "The district lists beauty salons. Ask the city to confirm the suite.",
+        "pizza": "B-1 lists indoor restaurants without live entertainment. Send the city your floor plan and ask whether it fits the rules.",
+        "sushi": "B-1 lists indoor restaurants without live entertainment. Send the city your floor plan and ask whether it fits the rules.",
+        "ramen": "B-1 lists indoor restaurants without live entertainment. Send the city your floor plan and ask whether it fits the rules.",
+        "bar": "B-1 lists indoor restaurants without live entertainment. Ask how the city would classify your cocktail bar and whether your planned hours and entertainment are allowed."
+      }
+    },
+    "cary-place": {
+      "jurisdiction": "City of Richmond",
+      "address": "1921 W Cary St",
+      "parcelId": "W0000849050",
+      "district": "UB",
+      "match": "address",
+      "source": "https://cor.maps.arcgis.com/apps/instant/basic/index.html?appid=c449cc3ec1df41c79bb904e8da055e2a",
+      "recordSource": "https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/ZoningDistricts/FeatureServer/0/query?f=json&outFields=Name%2COrdinance%2CConditional&returnGeometry=false&objectIds=380",
+      "reviewSource": "https://www.rva.gov/planning-development-review/zoning-administration",
+      "ordinanceSource": "https://richmondva.legistar.com/ViewReport.ashx?Extra=WithText&GID=387&GUID=4ECE02EB-71AD-4F5D-89A2-C2FD9BF68106&ID=7020120&M=R&N=Master#page=45",
+      "ordinanceSection": "30-433.2",
+      "case": null,
+      "addressPoint": [
+        -77.46625284,
+        37.54786177
+      ],
+      "siteNote": null,
+      "uses": {
+        "coffee": "listed",
+        "restaurant": "listed",
+        "salon": "listed",
+        "pizza": "listed",
+        "sushi": "listed",
+        "ramen": "listed",
+        "bar": "extra-check"
+      },
+      "useNotes": {
+        "coffee": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "restaurant": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "salon": "The district lists beauty salons. Ask the city to confirm the suite.",
+        "pizza": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "sushi": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "ramen": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "bar": "Ask whether the city would classify your business as a restaurant, bar or nightclub. Give them your planned hours and whether you\u2019ll have live entertainment."
+      }
+    },
+    "broad-1515": {
+      "jurisdiction": "City of Richmond",
+      "address": "1515 W Broad St",
+      "parcelId": "W0000615004",
+      "district": "B-6",
+      "match": "address",
+      "source": "https://cor.maps.arcgis.com/apps/instant/basic/index.html?appid=c449cc3ec1df41c79bb904e8da055e2a",
+      "recordSource": "https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/ZoningDistricts/FeatureServer/0/query?f=json&outFields=Name%2COrdinance%2CConditional&returnGeometry=false&objectIds=4794",
+      "reviewSource": "https://www.rva.gov/planning-development-review/zoning-administration",
+      "ordinanceSource": "https://richmondva.legistar.com/ViewReport.ashx?Extra=WithText&GID=387&GUID=4ECE02EB-71AD-4F5D-89A2-C2FD9BF68106&ID=7020120&M=R&N=Master#page=101",
+      "ordinanceSection": "30-444.2",
+      "case": null,
+      "addressPoint": [
+        -77.45596304,
+        37.55377279
+      ],
+      "siteNote": null,
+      "uses": {
+        "coffee": "listed",
+        "restaurant": "listed",
+        "salon": "listed",
+        "pizza": "listed",
+        "sushi": "listed",
+        "ramen": "listed",
+        "bar": "extra-check"
+      },
+      "useNotes": {
+        "coffee": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "restaurant": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "salon": "The district lists beauty salons. Ask the city to confirm the suite.",
+        "pizza": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "sushi": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "ramen": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "bar": "Ask whether the city would classify your business as a restaurant, bar or nightclub. Give them your planned hours and whether you\u2019ll have live entertainment."
+      }
+    },
+    "main-1309": {
+      "jurisdiction": "City of Richmond",
+      "address": "1309 W Main St",
+      "parcelId": "W0000442005",
+      "district": "UB",
+      "match": "address",
+      "source": "https://cor.maps.arcgis.com/apps/instant/basic/index.html?appid=c449cc3ec1df41c79bb904e8da055e2a",
+      "recordSource": "https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/ZoningDistricts/FeatureServer/0/query?f=json&outFields=Name%2COrdinance%2CConditional&returnGeometry=false&objectIds=380",
+      "reviewSource": "https://www.rva.gov/planning-development-review/zoning-administration",
+      "ordinanceSource": "https://richmondva.legistar.com/ViewReport.ashx?Extra=WithText&GID=387&GUID=4ECE02EB-71AD-4F5D-89A2-C2FD9BF68106&ID=7020120&M=R&N=Master#page=45",
+      "ordinanceSection": "30-433.2",
+      "case": null,
+      "addressPoint": [
+        -77.45763804,
+        37.54615072
+      ],
+      "siteNote": null,
+      "uses": {
+        "coffee": "listed",
+        "restaurant": "listed",
+        "salon": "listed",
+        "pizza": "listed",
+        "sushi": "listed",
+        "ramen": "listed",
+        "bar": "extra-check"
+      },
+      "useNotes": {
+        "coffee": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "restaurant": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "salon": "The district lists beauty salons. Ask the city to confirm the suite.",
+        "pizza": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "sushi": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "ramen": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "bar": "Ask whether the city would classify your business as a restaurant, bar or nightclub. Give them your planned hours and whether you\u2019ll have live entertainment."
+      }
+    },
+    "third-street": {
+      "jurisdiction": "City of Richmond",
+      "address": "218 E Main St",
+      "parcelId": "W0000047015",
+      "district": "B-4",
+      "match": "address",
+      "source": "https://cor.maps.arcgis.com/apps/instant/basic/index.html?appid=c449cc3ec1df41c79bb904e8da055e2a",
+      "recordSource": "https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/ZoningDistricts/FeatureServer/0/query?f=json&outFields=Name%2COrdinance%2CConditional&returnGeometry=false&objectIds=591",
+      "reviewSource": "https://www.rva.gov/planning-development-review/zoning-administration",
+      "ordinanceSource": "https://richmondva.legistar.com/ViewReport.ashx?Extra=WithText&GID=387&GUID=4ECE02EB-71AD-4F5D-89A2-C2FD9BF68106&ID=7020120&M=R&N=Master#page=86",
+      "ordinanceSection": "30-440.1",
+      "case": null,
+      "addressPoint": [
+        -77.44173275,
+        37.54160423
+      ],
+      "siteNote": null,
+      "uses": {
+        "coffee": "listed",
+        "restaurant": "listed",
+        "salon": "listed",
+        "pizza": "listed",
+        "sushi": "listed",
+        "ramen": "listed",
+        "bar": "extra-check"
+      },
+      "useNotes": {
+        "coffee": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "restaurant": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "salon": "The district lists beauty salons. Ask the city to confirm the suite.",
+        "pizza": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "sushi": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "ramen": "The district lists restaurants and cafes. Ask the city about the suite and your setup.",
+        "bar": "Ask whether the city would classify your business as a restaurant, bar or nightclub. Give them your planned hours and whether you\u2019ll have live entertainment."
+      }
+    },
+    "stonewall": {
+      "jurisdiction": "Hanover County",
+      "address": "7205 Stonewall Parkway",
+      "parcelId": "8714-03-1895",
+      "district": "B-3",
+      "match": "address",
+      "source": "https://parcelmap.hanovercounty.gov/",
+      "recordSource": "https://maps.civ.quest/arcgis/rest/services/Hanover/Public/FeatureServer/18/query?f=json&outFields=CLASS%2CPERMIT%2CCASEANNO&returnGeometry=false&objectIds=1054387",
+      "reviewSource": "https://www.hanovercounty.gov/208/Determine-the-Zoning",
+      "ordinanceSource": "https://www.hanovercounty.gov/357/Ordinances",
+      "ordinanceSection": null,
+      "case": "C-39-69 (c)",
+      "addressPoint": [
+        -77.37047987599993,
+        37.59943655400008
+      ],
+      "siteNote": null,
+      "uses": {
+        "coffee": "extra-check",
+        "restaurant": "extra-check",
+        "salon": "extra-check",
+        "pizza": "extra-check",
+        "sushi": "extra-check",
+        "ramen": "extra-check",
+        "bar": "extra-check"
+      },
+      "useNotes": {
+        "coffee": "This parcel has conditions from zoning case C-39-69 (c). Ask for the case and whether your plans fit it.",
+        "restaurant": "This parcel has conditions from zoning case C-39-69 (c). Ask for the case and whether your plans fit it.",
+        "salon": "This parcel has conditions from zoning case C-39-69 (c). Ask for the case and whether your plans fit it.",
+        "pizza": "This parcel has conditions from zoning case C-39-69 (c). Ask for the case and whether your plans fit it.",
+        "sushi": "This parcel has conditions from zoning case C-39-69 (c). Ask for the case and whether your plans fit it.",
+        "ramen": "This parcel has conditions from zoning case C-39-69 (c). Ask for the case and whether your plans fit it.",
+        "bar": "This parcel has conditions from zoning case C-39-69 (c). Ask for the case and whether your plans fit it. Ask how the county classifies the bar."
+      }
+    }
+  }
+}

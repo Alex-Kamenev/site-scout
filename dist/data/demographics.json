@@ -1,0 +1,468 @@
+{
+  "vintage": "2020–2024",
+  "geography": "Census tract",
+  "sources": {
+    "population": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+    "income": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19001.dat",
+    "medianIncome": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat",
+    "land": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2024/MapServer/8"
+  },
+  "listings": {
+    "raven": {
+      "geoid": "51760020501",
+      "tract": "205.01",
+      "county": "Richmond city",
+      "population": 3177,
+      "populationMoe": 511,
+      "landSqMi": 0.33789,
+      "density": 9402,
+      "ages": [
+        {
+          "label": "Under 18",
+          "count": 199,
+          "percent": 6.3,
+          "moe": 115
+        },
+        {
+          "label": "18 to 64",
+          "count": 2829,
+          "percent": 89.0,
+          "moe": 557
+        },
+        {
+          "label": "65 and over",
+          "count": 149,
+          "percent": 4.7,
+          "moe": 82
+        }
+      ],
+      "underFive": {
+        "count": 107,
+        "moe": 90
+      },
+      "incomes": [
+        {
+          "label": "Under $50,000",
+          "count": 822,
+          "percent": 37.7,
+          "moe": 326
+        },
+        {
+          "label": "$50,000 to $99,999",
+          "count": 860,
+          "percent": 39.5,
+          "moe": 371
+        },
+        {
+          "label": "$100,000 and over",
+          "count": 497,
+          "percent": 22.8,
+          "moe": 173
+        }
+      ],
+      "households": 2179,
+      "medianIncome": 51664,
+      "medianIncomeMoe": 6018,
+      "source": "https://data.census.gov/table/ACSDT5Y2024.B01001?g=1400000US51760020501"
+    },
+    "belmont": {
+      "geoid": "51760050100",
+      "tract": "501",
+      "county": "Richmond city",
+      "population": 3230,
+      "populationMoe": 433,
+      "landSqMi": 0.64995,
+      "density": 4970,
+      "ages": [
+        {
+          "label": "Under 18",
+          "count": 613,
+          "percent": 19.0,
+          "moe": 182
+        },
+        {
+          "label": "18 to 64",
+          "count": 2080,
+          "percent": 64.4,
+          "moe": 381
+        },
+        {
+          "label": "65 and over",
+          "count": 537,
+          "percent": 16.6,
+          "moe": 157
+        }
+      ],
+      "underFive": {
+        "count": 263,
+        "moe": 125
+      },
+      "incomes": [
+        {
+          "label": "Under $50,000",
+          "count": 395,
+          "percent": 22.2,
+          "moe": 180
+        },
+        {
+          "label": "$50,000 to $99,999",
+          "count": 682,
+          "percent": 38.4,
+          "moe": 214
+        },
+        {
+          "label": "$100,000 and over",
+          "count": 701,
+          "percent": 39.4,
+          "moe": 177
+        }
+      ],
+      "households": 1778,
+      "medianIncome": 76310,
+      "medianIncomeMoe": 26492,
+      "source": "https://data.census.gov/table/ACSDT5Y2024.B01001?g=1400000US51760050100"
+    },
+    "clay": {
+      "geoid": "51760030200",
+      "tract": "302",
+      "county": "Richmond city",
+      "population": 2764,
+      "populationMoe": 712,
+      "landSqMi": 0.50635,
+      "density": 5459,
+      "ages": [
+        {
+          "label": "Under 18",
+          "count": 442,
+          "percent": 16.0,
+          "moe": 398
+        },
+        {
+          "label": "18 to 64",
+          "count": 2163,
+          "percent": 78.3,
+          "moe": 385
+        },
+        {
+          "label": "65 and over",
+          "count": 159,
+          "percent": 5.8,
+          "moe": 81
+        }
+      ],
+      "underFive": {
+        "count": 35,
+        "moe": 39
+      },
+      "incomes": [
+        {
+          "label": "Under $50,000",
+          "count": 670,
+          "percent": 48.3,
+          "moe": 256
+        },
+        {
+          "label": "$50,000 to $99,999",
+          "count": 339,
+          "percent": 24.4,
+          "moe": 181
+        },
+        {
+          "label": "$100,000 and over",
+          "count": 379,
+          "percent": 27.3,
+          "moe": 144
+        }
+      ],
+      "households": 1388,
+      "medianIncome": 57250,
+      "medianIncomeMoe": 20345,
+      "source": "https://data.census.gov/table/ACSDT5Y2024.B01001?g=1400000US51760030200"
+    },
+    "cary-place": {
+      "geoid": "51760041100",
+      "tract": "411",
+      "county": "Richmond city",
+      "population": 3689,
+      "populationMoe": 491,
+      "landSqMi": 0.33746,
+      "density": 10932,
+      "ages": [
+        {
+          "label": "Under 18",
+          "count": 222,
+          "percent": 6.0,
+          "moe": 109
+        },
+        {
+          "label": "18 to 64",
+          "count": 3150,
+          "percent": 85.4,
+          "moe": 534
+        },
+        {
+          "label": "65 and over",
+          "count": 317,
+          "percent": 8.6,
+          "moe": 152
+        }
+      ],
+      "underFive": {
+        "count": 51,
+        "moe": 37
+      },
+      "incomes": [
+        {
+          "label": "Under $50,000",
+          "count": 481,
+          "percent": 23.8,
+          "moe": 167
+        },
+        {
+          "label": "$50,000 to $99,999",
+          "count": 754,
+          "percent": 37.3,
+          "moe": 240
+        },
+        {
+          "label": "$100,000 and over",
+          "count": 789,
+          "percent": 39.0,
+          "moe": 221
+        }
+      ],
+      "households": 2024,
+      "medianIncome": 82917,
+      "medianIncomeMoe": 19407,
+      "source": "https://data.census.gov/table/ACSDT5Y2024.B01001?g=1400000US51760041100"
+    },
+    "broad-1515": {
+      "geoid": "51760040400",
+      "tract": "404",
+      "county": "Richmond city",
+      "population": 3478,
+      "populationMoe": 525,
+      "landSqMi": 0.18317,
+      "density": 18988,
+      "ages": [
+        {
+          "label": "Under 18",
+          "count": 377,
+          "percent": 10.8,
+          "moe": 170
+        },
+        {
+          "label": "18 to 64",
+          "count": 2400,
+          "percent": 69.0,
+          "moe": 452
+        },
+        {
+          "label": "65 and over",
+          "count": 701,
+          "percent": 20.2,
+          "moe": 236
+        }
+      ],
+      "underFive": {
+        "count": 188,
+        "moe": 126
+      },
+      "incomes": [
+        {
+          "label": "Under $50,000",
+          "count": 1013,
+          "percent": 55.8,
+          "moe": 299
+        },
+        {
+          "label": "$50,000 to $99,999",
+          "count": 270,
+          "percent": 14.9,
+          "moe": 158
+        },
+        {
+          "label": "$100,000 and over",
+          "count": 534,
+          "percent": 29.4,
+          "moe": 170
+        }
+      ],
+      "households": 1817,
+      "medianIncome": 41023,
+      "medianIncomeMoe": 10661,
+      "source": "https://data.census.gov/table/ACSDT5Y2024.B01001?g=1400000US51760040400"
+    },
+    "main-1309": {
+      "geoid": "51760041100",
+      "tract": "411",
+      "county": "Richmond city",
+      "population": 3689,
+      "populationMoe": 491,
+      "landSqMi": 0.33746,
+      "density": 10932,
+      "ages": [
+        {
+          "label": "Under 18",
+          "count": 222,
+          "percent": 6.0,
+          "moe": 109
+        },
+        {
+          "label": "18 to 64",
+          "count": 3150,
+          "percent": 85.4,
+          "moe": 534
+        },
+        {
+          "label": "65 and over",
+          "count": 317,
+          "percent": 8.6,
+          "moe": 152
+        }
+      ],
+      "underFive": {
+        "count": 51,
+        "moe": 37
+      },
+      "incomes": [
+        {
+          "label": "Under $50,000",
+          "count": 481,
+          "percent": 23.8,
+          "moe": 167
+        },
+        {
+          "label": "$50,000 to $99,999",
+          "count": 754,
+          "percent": 37.3,
+          "moe": 240
+        },
+        {
+          "label": "$100,000 and over",
+          "count": 789,
+          "percent": 39.0,
+          "moe": 221
+        }
+      ],
+      "households": 2024,
+      "medianIncome": 82917,
+      "medianIncomeMoe": 19407,
+      "source": "https://data.census.gov/table/ACSDT5Y2024.B01001?g=1400000US51760041100"
+    },
+    "third-street": {
+      "geoid": "51760030501",
+      "tract": "305.01",
+      "county": "Richmond city",
+      "population": 2980,
+      "populationMoe": 512,
+      "landSqMi": 0.22816,
+      "density": 13061,
+      "ages": [
+        {
+          "label": "Under 18",
+          "count": 150,
+          "percent": 5.0,
+          "moe": 174
+        },
+        {
+          "label": "18 to 64",
+          "count": 2801,
+          "percent": 94.0,
+          "moe": 547
+        },
+        {
+          "label": "65 and over",
+          "count": 29,
+          "percent": 1.0,
+          "moe": 53
+        }
+      ],
+      "underFive": {
+        "count": 21,
+        "moe": 35
+      },
+      "incomes": [
+        {
+          "label": "Under $50,000",
+          "count": 1011,
+          "percent": 57.3,
+          "moe": 286
+        },
+        {
+          "label": "$50,000 to $99,999",
+          "count": 650,
+          "percent": 36.9,
+          "moe": 241
+        },
+        {
+          "label": "$100,000 and over",
+          "count": 102,
+          "percent": 5.8,
+          "moe": 86
+        }
+      ],
+      "households": 1763,
+      "medianIncome": 40646,
+      "medianIncomeMoe": 11002,
+      "source": "https://data.census.gov/table/ACSDT5Y2024.B01001?g=1400000US51760030501"
+    },
+    "stonewall": {
+      "geoid": "51085321202",
+      "tract": "3212.02",
+      "county": "Hanover County",
+      "population": 4114,
+      "populationMoe": 656,
+      "landSqMi": 3.43132,
+      "density": 1199,
+      "ages": [
+        {
+          "label": "Under 18",
+          "count": 940,
+          "percent": 22.8,
+          "moe": 242
+        },
+        {
+          "label": "18 to 64",
+          "count": 2668,
+          "percent": 64.9,
+          "moe": 405
+        },
+        {
+          "label": "65 and over",
+          "count": 506,
+          "percent": 12.3,
+          "moe": 149
+        }
+      ],
+      "underFive": {
+        "count": 284,
+        "moe": 130
+      },
+      "incomes": [
+        {
+          "label": "Under $50,000",
+          "count": 697,
+          "percent": 39.0,
+          "moe": 222
+        },
+        {
+          "label": "$50,000 to $99,999",
+          "count": 537,
+          "percent": 30.1,
+          "moe": 171
+        },
+        {
+          "label": "$100,000 and over",
+          "count": 552,
+          "percent": 30.9,
+          "moe": 176
+        }
+      ],
+      "households": 1786,
+      "medianIncome": 63583,
+      "medianIncomeMoe": 23446,
+      "source": "https://data.census.gov/table/ACSDT5Y2024.B01001?g=1400000US51085321202"
+    }
+  }
+}

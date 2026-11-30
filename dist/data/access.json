@@ -1,0 +1,116 @@
+{
+  "release": "2026-11-18.0",
+  "populationYear": 2020,
+  "walkMinutes": 15,
+  "driveMinutes": 10,
+  "busWalkMinutes": 6,
+  "censusSource": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/10",
+  "networkSource": "https://docs.overturemaps.org/guides/transportation/segments-and-connectors/",
+  "transit": {
+    "source": "https://www.ridegrtc.com/wp-content/uploads/2025/02/gtfs.zip",
+    "version": "S1000183",
+    "serviceDate": "2026-12-01",
+    "zipSha256": "174254fe279ebe2ffd839587774a8b50b74cfb2a0e6e93bf27da2a2c07bcce18"
+  },
+  "railSource": "https://www.amtrak.com/virginia/richmond",
+  "sites": {
+    "carytown": {
+      "walkResidents": 5450,
+      "driveResidents": 126307,
+      "busRoutes": 3,
+      "railStation": "Main Street Station",
+      "railMiles": 3.24
+    },
+    "scotts-addition": {
+      "walkResidents": 3990,
+      "driveResidents": 132799,
+      "busRoutes": 1,
+      "railStation": "Main Street Station",
+      "railMiles": 3.35
+    },
+    "the-fan": {
+      "walkResidents": 11787,
+      "driveResidents": 132061,
+      "busRoutes": 2,
+      "railStation": "Main Street Station",
+      "railMiles": 2.09
+    },
+    "jackson-ward": {
+      "walkResidents": 13434,
+      "driveResidents": 159082,
+      "busRoutes": 11,
+      "railStation": "Main Street Station",
+      "railMiles": 1.25
+    },
+    "downtown": {
+      "walkResidents": 9365,
+      "driveResidents": 159769,
+      "busRoutes": 6,
+      "railStation": "Main Street Station",
+      "railMiles": 0.87
+    },
+    "shockoe": {
+      "walkResidents": 7643,
+      "driveResidents": 161956,
+      "busRoutes": 5,
+      "railStation": "Main Street Station",
+      "railMiles": 0.24
+    },
+    "raven": {
+      "walkResidents": 7643,
+      "driveResidents": 161956,
+      "busRoutes": 5,
+      "railStation": "Main Street Station",
+      "railMiles": 0.24
+    },
+    "belmont": {
+      "walkResidents": 3503,
+      "driveResidents": 136304,
+      "busRoutes": 2,
+      "railStation": "Staples Mill Road",
+      "railMiles": 3.15
+    },
+    "clay": {
+      "walkResidents": 13434,
+      "driveResidents": 159082,
+      "busRoutes": 11,
+      "railStation": "Main Street Station",
+      "railMiles": 1.25
+    },
+    "cary-place": {
+      "walkResidents": 10391,
+      "driveResidents": 142132,
+      "busRoutes": 3,
+      "railStation": "Main Street Station",
+      "railMiles": 2.17
+    },
+    "broad-1515": {
+      "walkResidents": 13160,
+      "driveResidents": 145546,
+      "busRoutes": 2,
+      "railStation": "Main Street Station",
+      "railMiles": 1.98
+    },
+    "main-1309": {
+      "walkResidents": 13249,
+      "driveResidents": 140180,
+      "busRoutes": 3,
+      "railStation": "Main Street Station",
+      "railMiles": 1.74
+    },
+    "third-street": {
+      "walkResidents": 9365,
+      "driveResidents": 159769,
+      "busRoutes": 6,
+      "railStation": "Main Street Station",
+      "railMiles": 0.87
+    },
+    "stonewall": {
+      "walkResidents": 2009,
+      "driveResidents": 34672,
+      "busRoutes": 0,
+      "railStation": "Main Street Station",
+      "railMiles": 5.5
+    }
+  }
+}

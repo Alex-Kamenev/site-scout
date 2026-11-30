@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site Scout | Build notes</title>
+  <meta property="og:title" content="How Site Scout works">
+  <meta property="og:description" content="How map data, rent and search interest help compare Richmond storefronts.">
+  <link rel="icon" type="image/png" href="assets/scout-icon.png">
+  <link rel="apple-touch-icon" href="assets/scout-icon.png">
+  <meta property="og:site_name" content="Site Scout">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://site-scout-richmond.pages.dev/assets/site-scout-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Site Scout. Find your storefront in Richmond.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css?v=11">
+  <script type="module" src="process.mjs?v=11"></script>
+</head>
+<body>
+  <header class="topbar"><a class="wordmark" href="./"><img src="assets/scout-icon.png" width="36" height="36" alt=""><span>Site Scout</span></a><div class="toplinks"><a id="process-back" href="./?resume=1#leases-title">Back to storefronts</a></div></header>
+  <main>
+    <section class="intro"><h1>How Site Scout was built</h1></section>
+    <section class="result-panel brief-card">
+      <h2>How the coffee shop shortlist changes</h2>
+      <p id="release-report" role="status">Calculating the ranks…</p>
+      <div class="rank-proof" id="rank-proof"></div>
+    </section>
+    <section class="result-panel brief-card">
+      <h2>What goes into the ranking</h2>
+      <ol class="launch-steps">
+        <li><strong>Map and rent.</strong> Overture Maps supplies nearby business counts. The ranking also considers how much of your base rent budget each listing uses.</li>
+        <li><strong>City search.</strong> Google Trends compares relative search interest on a 0 to 100 scale. Listings in the same city share a score.</li>
+        <li><strong>Travel access.</strong> Overture roads and Census data help estimate how many people live within a short walk or drive. GRTC adds nearby bus routes.</li>
+      </ol>
+      <details class="sales-disclosure">
+        <summary>Sources and scoring</summary>
+        <ul class="sales-notes">
+          <li><a href="./#methods">Scoring method and map coverage</a></li>
+          <li><a href="data/market.json">Listing data and source links</a></li>
+          <li><a href="data/trends.json">Google Trends by city</a> and <a href="data/comparison.json">metro-wide business idea trends</a></li>
+          <li><a href="data/access.json">Travel estimates and sources</a></li>
+          <li><a href="data/zoning.json">Zoning records</a> and <a href="data/traffic.json">VDOT traffic counts</a></li>
+          <li><a href="data/demographics.json">Census tract profiles</a>, <a href="data/taxes.json">local taxes</a>, and <a href="./#history">business history</a></li>
+        </ul>
+      </details>
+    </section>
+    <section class="result-panel brief-card" id="planning-disclosures" aria-labelledby="planning-title">
+      <h2 id="planning-title">What to budget for</h2>
+      <p>Get the full lease quote in writing and check that zoning allows the use you have in mind.</p>
+      <ul class="sales-notes">
+        <li><strong>Monthly.</strong> Rent and lease charges, payroll, utilities, insurance, marketing, software, and loan payments.</li>
+        <li><strong>Upfront.</strong> Deposits, build-out, equipment, permits, and inventory. Set aside cash for slow months.</li>
+      </ul>
+      <p><a href="https://www.sba.gov/counseling/plan-your-business/">SBA startup cost guide</a></p>
+      <details class="sales-disclosure">
+        <summary>How the sales estimate works</summary>
+        <p>Base rent uses the asking rate and square footage. Edit the example orders, prices, and costs to see what remains after fees and the lease costs you select. The example 25% delivery fee comes from DoorDash Plus. <a href="./#sales-mix">Rent and sales comparison</a> · <a href="https://merchants.doordash.com/en-us/pricing">DoorDash merchant pricing</a></p>
+      </details>
+      <details class="sales-disclosure">
+        <summary>Where your entries are saved</summary>
+        <p>Your browser stores test counts and targets. Lease estimates stay in this tab. <a href="./?resume=1&amp;storefront=belmont#demand-log">Belmont test log</a></p>
+      </details>
+    </section>
+    <section class="result-panel brief-card">
+      <h2>Behind the app</h2>
+      <details class="sales-disclosure">
+        <summary>Data checks and testing</summary>
+        <p>The app checks each release file before using it. If traffic counts fail to load, the map and rent comparison still work. If the listing file fails, Site Scout uses the dated backup in the release. <a href="data/places.json">Mapped businesses</a> · <a href="data/market.json">Lease listings</a></p>
+        <p>Release checks cover rankings, rent and sales math, saved choices, and missing data. A smoke test checks the published pages and data.</p>
+      </details>
+      <details class="sales-disclosure">
+        <summary>Data and media credits</summary>
+        <p>Map data comes from Overture Maps Foundation and OpenStreetMap contributors. Other providers are credited beside their figures. <a href="https://docs.overturemaps.org/attribution/">Overture attribution and licensing</a> · <a href="data/basemap.json">Map extract</a></p>
+        <p>The collie was generated in Tripo Studio and animated in Blender. The narration uses Kokoro-82M. <a href="https://studio.tripo3d.ai/">Tripo Studio</a> · <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a></p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

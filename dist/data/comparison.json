@@ -1,0 +1,12 @@
+{
+  "source": "https://trends.google.com/trends/explore?date=2025-11-29%202026-11-28&geo=US-VA-556&q=coffee%20shop,pizza,sushi,ramen,cocktail%20bar",
+  "period": "2025-11-29 to 2026-11-28",
+  "csvSha256": "db7ff2f49c22fbf173b277ef8618cd9a935cb45743542e4ab9af6040b0acb19d",
+  "weeklyAverages": {
+    "coffee": 3.08,
+    "pizza": 75.57,
+    "sushi": 18.77,
+    "ramen": 7.09,
+    "bar": 0.02
+  }
+}

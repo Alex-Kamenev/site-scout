@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare storefronts around Richmond. See asking rent, nearby competition, parcel zoning, and road traffic.">
+  <meta name="theme-color" content="#eef2f0">
+  <title>Site Scout | Richmond storefronts</title>
+  <link rel="canonical" href="https://site-scout-richmond.pages.dev/">
+  <meta property="og:title" content="Site Scout | Richmond storefronts">
+  <meta property="og:description" content="Compare rents, scout the competition and test demand before you sign a lease.">
+  <meta property="og:url" content="https://site-scout-richmond.pages.dev/">
+  <link rel="icon" type="image/png" href="assets/scout-icon.png">
+  <link rel="apple-touch-icon" href="assets/scout-icon.png">
+  <meta property="og:site_name" content="Site Scout">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://site-scout-richmond.pages.dev/assets/site-scout-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Site Scout. Find your storefront in Richmond.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css?v=11">
+  <script type="module" src="app.mjs?v=11"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="topbar">
+    <a class="wordmark" href="./"><img src="assets/scout-icon.png" width="36" height="36" alt=""><span>Site Scout</span></a>
+    <div class="toplinks"><a id="brief-link" href="brief.html">Launch brief</a><a id="build-notes-link" href="process.html">Build notes</a></div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="intro storefront-hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <h1 id="title">Find your storefront in <span>Richmond</span></h1>
+        <p>Use Overture Maps to check nearby competition, then compare asking rents and plan a test before you sign.</p>
+        <button class="intro-replay" id="replay-intro" type="button" hidden>Replay with sound</button>
+      </div>
+      <figure class="city-intro">
+        <img class="hero-art" src="assets/city-block.webp" width="900" height="502" alt="" fetchpriority="high">
+      </figure>
+    </section>
+    <h2 id="filters-title">1. Choose a business</h2>
+    <p class="row-meta">Start with the coffee shop example or change the filters.</p>
+    <form class="filters" id="filters" aria-labelledby="filters-title">
+      <label>Business type<select id="category" name="business"></select></label>
+      <label>Search radius<select id="radius" name="radius"></select></label>
+      <label>Max monthly base rent<span class="budget-input"><span aria-hidden="true">$</span><input id="budget" name="base-rent" type="number" min="0" max="10000000" step="100" inputmode="numeric" autocomplete="off"></span></label>
+    </form>
+    <div class="demand-summary">
+      <p class="status" id="status" role="status">Loading map and search data…</p>
+      <a id="search-source" target="_blank" rel="noopener noreferrer" hidden>Google Trends source</a>
+      <a href="#concepts-title">Compare business ideas</a>
+      <a href="#history" id="history-link" hidden>Richmond openings and closures</a>
+    </div>
+    <div class="workspace" id="workspace" hidden>
+      <div class="workspace-column">
+        <section class="map-card" aria-labelledby="map-title">
+          <div class="card-heading">
+            <div class="map-heading">
+              <img src="assets/survey-pin.webp" width="192" height="192" alt="">
+              <div><h2 id="map-title">2. Explore the map</h2><p>Pick an area to see competitors and space for rent.</p></div>
+            </div>
+            <div class="map-layers">
+              <label>Map view
+                <select id="map-layer" name="map-view">
+                  <option value="fit">Location fit</option>
+                  <option value="competition">Competition</option>
+                  <option value="closed">Reported closures</option>
+                  <option value="access">Travel reach</option>
+                  <option value="traffic">VDOT traffic counts</option>
+                  <option value="streets">Streets</option>
+                </select>
+              </label>
+              <label class="layer-toggle"><input type="checkbox" id="show-leases" checked> Lease pins</label>
+            </div>
+          </div>
+          <section id="traffic-panel" class="traffic-panel traffic-guide" aria-labelledby="traffic-title" hidden>
+            <h3 id="traffic-title">Average vehicles per day</h3>
+            <p>For example, a label of 5,200 means about 5,200 vehicles use that stretch on an average day, counting both directions.</p>
+            <div id="traffic-key" class="legend traffic-key" aria-label="Traffic count ranges"></div>
+            <p class="row-meta">Select a number to see the road, the start and end points, and the original count.</p>
+            <p class="row-meta traffic-links"><a id="traffic-source" target="_blank" rel="noopener noreferrer">VDOT data</a><a id="traffic-method-link" target="_blank" rel="noopener noreferrer">How VDOT estimates traffic</a></p>
+          </section>
+          <div class="map" id="map">
+            <canvas id="map-canvas" tabindex="0" aria-label="Interactive storefront map" aria-describedby="map-instructions"></canvas>
+            <div class="map-pins" id="map-traffic-pins"></div>
+            <div class="map-pins" id="map-pins"></div>
+            <div class="map-tools" aria-label="Map camera controls">
+              <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+              <button type="button" id="map-center">Focus selection</button>
+              <button type="button" id="map-reset" aria-label="Reset map view">Reset</button>
+            </div>
+            <div class="map-label" aria-hidden="true">RICHMOND AREA</div>
+            <div class="map-scale" id="map-scale" aria-hidden="true"></div>
+            <div class="credit"><a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener">© Overture Maps Foundation</a> | <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
+          </div>
+          <div class="legend"><span><i class="study-boundary" aria-hidden="true"></i> Storefront study area</span><span id="fit-key"><i class="fit-scale" aria-hidden="true"></i> Lower to higher map fit</span><span id="competition-key"><i class="dot" aria-hidden="true"></i> Mapped competitor</span><span id="closure-key" hidden><i class="closed-dot" aria-hidden="true"></i> Reported permanently closed</span><span id="access-key" hidden>Area pins show estimated residents within a 15-minute walk</span><span id="lease-key"><i class="diamond" aria-hidden="true"></i> Lease</span></div>
+          <div id="traffic-reading" class="traffic-panel traffic-reading" aria-live="polite" aria-atomic="true" hidden></div>
+          <p class="map-instructions" id="map-instructions">Drag to move the map. Click the map before scrolling to zoom, or pinch on a touchscreen. With the map in focus, use the arrow keys to move and + or − to zoom.</p>
+        </section>
+        <section id="lease-panel" class="result-panel" aria-labelledby="leases-title">
+          <div class="section-head">
+            <h2 id="leases-title">3. Shortlist storefronts</h2>
+            <p id="lease-note" role="status"></p>
+            <a class="button secondary sales-jump" id="sales-jump" href="#sales-mix" hidden>Compare two storefronts</a>
+            <label class="layer-toggle scope-toggle"><input type="checkbox" id="near-only" name="near-only"><span id="near-label">Only show nearby spaces</span></label>
+          </div>
+          <div id="leases" class="lease-list"></div>
+          <details class="finance" id="other-leases">
+            <summary id="other-leases-label">See other spaces</summary>
+            <p>These listings are above budget or have no posted rent.</p>
+            <div id="other-lease-list" class="lease-list"></div>
+          </details>
+          <p id="zoning-summary" class="zoning-summary" role="status" hidden></p>
+          <details class="finance" id="finance">
+            <summary>What would I need to sell?</summary>
+            <p>Add payroll, software, applicable business taxes, and loan payments under other monthly costs. The estimate uses your all-in lease cost once both monthly extras are entered. Until then it uses base rent.</p>
+            <div class="finance-fields">
+              <label>Average sale before sales tax ($)<input type="number" id="ticket" min="0.01" step="0.01" inputmode="decimal"></label>
+              <label>Variable cost per sale ($)<input type="number" id="variableCost" min="0" step="0.01" inputmode="decimal"></label>
+              <label>Other fixed costs per month ($)<input type="number" id="fixed" min="0" step="0.01" inputmode="decimal"></label>
+              <label>Open days per month<input type="number" id="days" min="1" max="31" step="1" inputmode="numeric"></label>
+            </div>
+            <button type="button" class="text-btn" id="finance-example">Use example costs</button>
+            <p class="status" id="finance-status" role="status"></p>
+          </details>
+          <details class="finance" id="lease-ranking">
+            <summary>How were these spaces ranked?</summary>
+            <label class="layer-toggle scope-toggle"><input type="checkbox" id="include-access" name="include-access" checked> Include travel access</label>
+            <div id="trends-evidence" class="trend-evidence"></div>
+          </details>
+        </section>
+      </div>
+      <div class="workspace-column">
+        <section id="selection" class="selection" aria-labelledby="selection-title" tabindex="-1"></section>
+        <section id="area-panel" class="result-panel" aria-labelledby="areas-title"><div class="section-head"><h2 id="areas-title">Areas to compare</h2><p id="rank-note"></p></div><div id="areas" class="rank-list"></div></section>
+      </div>
+    </div>
+    <section class="result-panel sales-mix" id="sales-mix" aria-labelledby="sales-title" tabindex="-1" hidden>
+      <div class="section-head">
+        <h2 id="sales-title">Compare two storefronts</h2>
+        <p>Check nearby competition and rent, then see what your sales assumptions leave for payroll and other bills.</p>
+      </div>
+      <div class="sales-body">
+        <div class="sales-sites" id="sales-sites"></div>
+        <p class="row-meta" id="sales-map-source" hidden></p>
+        <p class="row-meta" id="sales-sources"></p>
+        <div class="sales-run">
+          <h3>Monthly comparison</h3>
+          <label>Rent to include
+            <select id="sales-lease-basis">
+              <option value="base">Base rent</option>
+              <option value="all-in">All-in lease costs</option>
+            </select>
+          </label>
+        </div>
+        <p class="row-meta">Order counts, prices, and costs start with a coffee shop example. Replace them with your own estimates under Edit order estimates. Rent comes from each listing or your quote.</p>
+        <p class="sales-verdict" id="sales-verdict" hidden></p>
+        <p id="sales-feedback" class="row-meta" role="status"></p>
+        <div class="sales-chart" id="sales-chart">
+          <table aria-label="Dollars left per month after rent and order costs">
+            <thead><tr><th scope="col">Monthly amount</th><th scope="col">Space A</th><th scope="col">Space B</th><th scope="col">Lead</th></tr></thead>
+            <tbody id="sales-results"></tbody>
+          </table>
+          <p class="row-meta">Each row multiplies orders by the sale price, then subtracts order costs and fees. Rent comes out once. The amount left still needs to cover payroll and other bills.</p>
+        </div>
+        <details class="sales-disclosure" id="lease-estimates">
+          <summary>Edit lease costs</summary>
+          <p class="row-meta">Add the monthly extras you pay. Enter 0 for anything already included in rent.</p>
+          <div class="sales-sites lease-estimate-grid" id="lease-estimate-fields"></div>
+          <p class="row-meta" id="lease-estimate-gap" role="status" hidden></p>
+          <p class="row-meta">To include these estimates in the sales results, select All-in lease costs above. Your edits stay in this tab.</p>
+          <p class="row-meta">Plan separately for payroll, supplies, financing, and opening costs like permits and equipment. <a href="process.html#planning-disclosures">See the opening cost checklist</a>.</p>
+        </details>
+        <details class="sales-disclosure" id="sales-neighborhood" hidden>
+          <summary>Compare who lives nearby</summary>
+          <p class="row-meta" id="sales-neighborhood-period"></p>
+          <div class="sales-chart">
+            <table aria-label="Neighborhood Census estimates">
+              <thead><tr><th scope="col">Census tract</th><th scope="col">Space A</th><th scope="col">Space B</th></tr></thead>
+              <tbody id="sales-neighborhood-rows"></tbody>
+            </table>
+          </div>
+        </details>
+        <details class="sales-disclosure" id="sales-assumptions">
+          <summary>Edit order estimates</summary>
+          <p class="row-meta">Change monthly orders for each space. The sale amount, cost, and fee for each channel apply to both spaces.</p>
+          <div class="sales-run sales-options">
+            <label>How you sell
+              <select id="sales-channel-view">
+                <option value="all">All channels</option>
+                <option value="walk-in">Walk-in only</option>
+                <option value="pickup">Pickup only</option>
+                <option value="delivery">Delivery only</option>
+              </select>
+            </label>
+            <label>Order volume
+              <select id="sales-scenario">
+                <option value="slow">Slow month (20% fewer)</option>
+                <option value="base" selected>Use counts shown</option>
+                <option value="busy">Busy month (20% more)</option>
+              </select>
+            </label>
+          </div>
+          <form id="sales-inputs" aria-label="Sales assumptions">
+            <div id="sales-fields"></div>
+            <button type="button" class="button secondary" id="sales-reset">Reset example inputs</button>
+          </form>
+        </details>
+        <details class="sales-disclosure" id="sales-breakdown">
+          <summary>See monthly sales and costs</summary>
+          <div class="sales-chart">
+            <table aria-label="Monthly sales and cost breakdown for the selected channels">
+              <thead><tr><th scope="col">Sales and costs</th><th scope="col">Space A</th><th scope="col">Space B</th></tr></thead>
+              <tbody id="sales-breakdown-rows"></tbody>
+            </table>
+            <p class="row-meta">Amounts in the comparison above are rounded to the nearest dollar.</p>
+          </div>
+        </details>
+        <details class="sales-disclosure">
+          <summary>Sources and calculation</summary>
+          <ul class="sales-notes">
+            <li><strong>Rent.</strong> We multiply the asking rate per square foot by the floor area and divide by 12. A broker quote can replace it. All-in lease costs add monthly extras. Cash due at signing stays separate.</li>
+            <li><strong>Fees.</strong> The example uses 25% for DoorDash Plus delivery and 0% platform commission for walk-ins and direct pickup. Add your own fees and payment costs as applicable. <a href="https://merchants.doordash.com/en-us/pricing" target="_blank" rel="noopener noreferrer">DoorDash merchant pricing</a></li>
+            <li><strong>Calculation.</strong> Multiply orders by average sale, subtract costs and fees on those orders, then subtract the selected monthly lease costs.</li>
+          </ul>
+        </details>
+        <div id="sales-next" class="sales-disclosure sales-next" hidden></div>
+      </div>
+    </section>
+    <section class="result-panel demand-log" id="demand-log" aria-labelledby="demand-title" tabindex="-1" hidden>
+      <div class="section-head">
+        <h2 id="demand-title">Record a storefront test</h2>
+        <p>Set a target, then compare it with what you count at the storefront.</p>
+      </div>
+      <div class="demand-body">
+        <div class="demand-fields">
+          <label class="demand-site">Storefront <select id="demand-site"></select></label>
+        </div>
+        <section class="demand-target" aria-labelledby="demand-target-title">
+          <h3 id="demand-target-title">Set a daily target</h3>
+          <form id="demand-target-form" aria-labelledby="demand-target-title">
+            <div class="demand-fields">
+              <label>What to count <select id="demand-target-channel">
+                <option value="paidPreorders">Paid preorders</option>
+                <option value="walkIns">Walk-ins</option>
+                <option value="deliveryOrders">Delivery orders</option>
+              </select></label>
+              <label>Target per test day <input id="demand-target-count" type="number" min="1" max="1000000" step="1" inputmode="numeric" required></label>
+            </div>
+            <div class="demand-actions">
+              <button class="button secondary" type="submit">Save target</button>
+              <button class="text-btn" id="demand-target-clear" type="button" hidden>Clear target</button>
+              <p class="row-meta" id="demand-target-status" role="status"></p>
+            </div>
+          </form>
+          <details class="demand-example">
+            <summary>See the Belmont coffee shop example</summary>
+            <p>Say you keep $5 per paid preorder after ingredients, packaging, and card fees. To put $125 per morning toward staffing and rent, aim for 25 paid preorders.</p>
+            <p>28 and 26 on two comparable mornings clear the target. Ask the broker for the full monthly cost. At 8 and 10 with good local reach, try another address. If only one morning hits the target, run another test.</p>
+          </details>
+        </section>
+        <form id="demand-form" aria-label="Record a day of test results">
+          <h3>Log a test day</h3>
+          <div class="demand-fields">
+            <label>Date <input id="demand-date" type="date" required></label>
+            <label>Walk-ins <input id="demand-walk-ins" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>Paid preorders <input id="demand-preorders" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>Delivery orders <input id="demand-deliveries" type="number" min="0" step="1" inputmode="numeric"></label>
+          </div>
+          <p class="row-meta">Use your door tally, paid pickup receipts, and delivery records. Leave a count blank if you didn’t measure it. Enter 0 if you measured it and got none.</p>
+          <div class="demand-actions">
+            <button class="button secondary" id="demand-save" type="submit">Save results</button>
+            <button class="button secondary" id="demand-cancel" type="button" hidden>Cancel edit</button>
+            <p class="row-meta" id="demand-feedback" role="status"></p>
+            <button class="text-btn" id="demand-undo" type="button" hidden>Undo delete</button>
+          </div>
+        </form>
+        <section class="demand-decision" id="demand-decision" aria-labelledby="demand-decision-title" aria-live="polite" hidden>
+          <h3 id="demand-decision-title"></h3>
+          <p id="demand-decision-counts"></p>
+          <p id="demand-decision-detail"></p>
+          <p id="demand-decision-listing" hidden><a id="demand-decision-broker" target="_blank" rel="noopener noreferrer">Open the listing for broker details</a></p>
+        </section>
+        <div class="demand-history">
+          <div class="demand-history-head">
+            <div><h3>Recorded results</h3><p class="row-meta" id="demand-days"></p></div>
+            <button class="button secondary" id="demand-export" type="button" hidden>Download all results (CSV)</button>
+          </div>
+          <dl class="demand-totals" id="demand-totals" hidden>
+            <div><dt>Walk-ins</dt><dd id="demand-total-walk-ins"></dd></div>
+            <div><dt>Paid preorders</dt><dd id="demand-total-preorders"></dd></div>
+            <div><dt>Delivery orders</dt><dd id="demand-total-deliveries"></dd></div>
+          </dl>
+          <div class="sales-chart" id="demand-table" hidden>
+            <table aria-label="Daily storefront counts">
+              <thead><tr><th scope="col">Date</th><th scope="col">Walk-ins</th><th scope="col">Paid preorders</th><th scope="col">Deliveries</th><th scope="col">Actions</th></tr></thead>
+              <tbody id="demand-rows"></tbody>
+            </table>
+          </div>
+          <p class="row-meta" id="demand-storage"></p>
+        </div>
+      </div>
+    </section>
+    <section class="result-panel history" id="concept-comparison" aria-labelledby="concepts-title" hidden>
+      <div class="section-head"><h2 id="concepts-title">Compare business ideas</h2><p>Pick a business type to see similar businesses on the map.</p></div>
+      <div class="concept-chart" id="concept-chart" hidden></div>
+      <div id="business-browser"></div>
+    </section>
+    <section id="history" class="result-panel history" aria-labelledby="history-title" hidden>
+      <div class="section-head"><h2 id="history-title">Richmond business changes and U.S. survival</h2><p>See recent local openings and closures for the business type you picked, alongside the national benchmark. <a href="#category">Change business type</a></p></div>
+      <div class="history-body" id="history-data"></div>
+    </section>
+    <section id="methods" class="methods" aria-labelledby="methods-title">
+      <h2 id="methods-title">Data &amp; methods</h2>
+      <details><summary>Location scores and closures</summary><p id="score-method"></p><p>The closures map shows places Overture lists as permanently closed. Some closures may be missing. The data doesn't say when or why a business closed. Closed places are left out of the score.</p></details>
+      <details><summary>Walking, driving, and transit</summary><p id="access-method"></p><p>We use 2020 Census blocks to estimate how many people are within reach. Walking and driving totals can overlap. Bus counts use one day’s schedule. Rail distances are straight-line distances. The estimates leave out current traffic, parking, turn delays, and wheelchair access.</p></details>
+      <details><summary>Rent and zoning</summary><p id="lease-method"></p><p>Ask the broker what the quoted rent includes. A triple-net lease may add taxes, insurance, and maintenance. Get written confirmation from the zoning office for your specific plans before you sign.</p></details>
+      <details><summary>Vehicle traffic</summary><p>VDOT estimates average daily traffic over a year. The map shows a count for each measured stretch of road, in both directions. Nearby stretches can count many of the same vehicles.</p></details>
+      <details><summary>Search interest</summary><p>In the lease rankings, each storefront in a city gets that city’s Google Trends reading for your business type. In the food and drink table, nearby counts use Overture Maps. The five collected search terms share a Google Trends scale from 0 to 100 across the Richmond-Petersburg metro. Searches may be for recipes, delivery, or other reasons.</p><p><a href="https://support.google.com/trends/answer/4365533?hl=en">How Google calculates search interest</a></p></details>
+      <details><summary>Other sources</summary><p>Overture supplies the places, streets, and water. Storefronts link to the original listings. The Census Geocoder supplies their map coordinates. Business history comes from the Bureau of Labor Statistics.</p><ul><li><a href="https://docs.overturemaps.org/attribution/">Overture attribution and licenses</a></li><li><a href="https://geocoding.geo.census.gov/geocoder/locations/address">U.S. Census Geocoder</a></li></ul></details>
+    </section>
+  </main>
+  <noscript><p>Enable JavaScript to compare areas and storefronts.</p></noscript>
+</body>
+</html>

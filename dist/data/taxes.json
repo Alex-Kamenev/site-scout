@@ -1,0 +1,43 @@
+{
+  "checked": "2026-11-29",
+  "jurisdictions": {
+    "City of Richmond": {
+      "retailSales": {
+        "rate": 6,
+        "source": "https://www.rva.gov/finance/sales-tax"
+      },
+      "meals": {
+        "rate": 7.5,
+        "source": "https://www.rva.gov/finance/meals-tax"
+      },
+      "equipment": {
+        "per100": 3.7,
+        "source": "https://www.rva.gov/finance/btpp-tax"
+      },
+      "preparedMealsNote": "Richmond adds its meals tax to the sales tax on qualifying food and drink, including takeout.",
+      "changeNote": {
+        "text": "Richmond voters authorized an additional 1% sales tax. The city announced plans to implement it and lower the meals tax to 6.5%. The finance department still lists the rates shown above.",
+        "source": "https://www.rva.gov/press-releases-and-announcements-mayors-office/news/mayor-danny-avula-yes-4-rps-funding-and-next"
+      }
+    },
+    "Hanover County": {
+      "retailSales": {
+        "rate": 6,
+        "source": "https://www.hanovercounty.gov/DocumentCenter/View/15651/Section-2---Overview-FY27-Adopted-PDF#page=22"
+      },
+      "meals": {
+        "rate": 0,
+        "source": "https://www.hanovercounty.gov/DocumentCenter/View/15651/Section-2---Overview-FY27-Adopted-PDF#page=23"
+      },
+      "equipment": {
+        "per100": 3.57,
+        "source": "https://www.hanovercounty.gov/386/Tax-Rates"
+      },
+      "preparedMealsNote": "Hanover County has no county meals tax. The retail sales tax still applies to taxable meals at this address."
+    }
+  },
+  "serviceNote": {
+    "text": "Haircut and styling charges are generally exempt from Virginia sales tax. Retail products sold separately are generally taxable.",
+    "source": "https://law.lis.virginia.gov/admincode/title23/agency10/chapter210/section4040/"
+  }
+}

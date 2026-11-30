@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site Scout | Test a storefront</title>
+  <meta property="og:title" content="Plan a storefront test | Site Scout">
+  <meta property="og:description" content="Pick something to measure before signing a lease.">
+  <link rel="icon" type="image/png" href="assets/scout-icon.png">
+  <link rel="apple-touch-icon" href="assets/scout-icon.png">
+  <meta property="og:site_name" content="Site Scout">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://site-scout-richmond.pages.dev/assets/site-scout-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Site Scout. Find your storefront in Richmond.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css?v=11">
+  <script type="module" src="brief.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#launch-main">Skip to main content</a>
+  <header class="topbar"><a class="wordmark" href="./"><img src="assets/scout-icon.png" width="36" height="36" alt=""><span>Site Scout</span></a><div class="toplinks"><a id="brief-back" href="./?resume=1#leases-title">Back to storefronts</a><a href="process.html">Build notes</a></div></header>
+  <main class="launch-brief" id="launch-main" tabindex="-1">
+    <section class="intro launch-intro" aria-labelledby="launch-title">
+      <h1 id="launch-title">Test this storefront</h1>
+      <p class="launch-context" id="brief-context" role="status">Loading storefront details…</p>
+      <p class="row-meta" id="brief-choose"><a id="brief-choose-link" href="./?resume=1#leases-title">Change storefront</a></p>
+    </section>
+    <div class="launch-workspace">
+      <section class="result-panel brief-card" aria-labelledby="measure-title">
+        <h2 id="measure-title">Pick one thing to count</h2>
+        <ul class="launch-steps">
+          <li><strong>Walk-ins</strong><p>Count visitors at a pop-up near this address.</p></li>
+          <li><strong>Paid preorders</strong><p>Offer an item for pickup and count paid orders.</p></li>
+          <li><strong>Delivery orders</strong><p>Count paid orders you deliver in the area.</p></li>
+        </ul>
+        <section class="launch-device" aria-labelledby="results-title">
+          <h3 id="results-title">Log your test</h3>
+          <p>Pick a daily goal. Log two days with similar hours and promotion.</p>
+          <p class="row-meta"><a id="brief-log" href="./?resume=1#demand-log" hidden>Set a target and log results</a></p>
+        </section>
+        <section class="launch-device" aria-labelledby="lease-check-title">
+          <h3 id="lease-check-title">Before signing</h3>
+          <p>Get the full monthly lease cost in writing. Ask the zoning office if your business can operate here.</p>
+          <p class="row-meta"><a id="brief-zoning" target="_blank" rel="noopener noreferrer" hidden>Contact the zoning office</a></p>
+          <p class="row-meta"><a href="process.html#planning-disclosures">Review opening costs</a></p>
+        </section>
+      </section>
+      <details class="result-panel brief-card">
+        <summary><strong id="draft-title">Optional ad draft</strong></summary>
+        <p class="row-meta">Use your ad account to send people to a signup page.</p>
+        <label>Who should see it?
+          <select id="intent" disabled>
+            <option value="search">People looking for this type of business</option>
+            <option value="awareness">People who live nearby</option>
+          </select>
+        </label>
+        <div class="launch-ad" id="brief-output" aria-live="polite" hidden>
+          <h3 id="ad-angle"></h3>
+          <p id="ad-copy"></p>
+          <p class="launch-cta">Button text <strong id="ad-cta"></strong></p>
+        </div>
+        <div class="launch-copy">
+          <button class="button launch-copy-button" id="copy-ad" type="button" hidden>Copy ad text</button>
+          <p id="copy-status" class="status" role="status"></p>
+        </div>
+        <details class="launch-device" id="device-angle" hidden>
+          <summary>Get a suggestion from your browser</summary>
+          <label>Optional notes<textarea id="notes" rows="2" maxlength="240" placeholder="Morning pickup for commuters"></textarea></label>
+          <button class="button secondary" id="model-draft" type="button" disabled>Choose an angle</button>
+          <p id="brief-status" class="status" role="status"></p>
+        </details>
+      </details>
+    </div>
+  </main>
+</body>
+</html>

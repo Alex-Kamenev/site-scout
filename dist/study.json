@@ -1,0 +1,16 @@
+{
+  "release": "2026-11-18.0",
+  "bounds": [-77.520, 37.501, -77.345, 37.624],
+  "contextBounds": [-77.59, 37.45, -77.275, 37.675],
+  "center": [-77.4325, 37.5625],
+  "activityCategories": ["cafe", "coffee_shop", "restaurant", "fast_food_restaurant", "casual_eatery", "bakery", "shopping", "gym", "personal_or_beauty_service", "park", "college_university", "hotel", "art_gallery", "music_venue", "grocery_store", "food_and_beverage_store", "bar", "fashion_and_apparel_store", "convenience_store", "arts_and_entertainment", "lodging"],
+  "concepts": {
+    "coffee": {"label":"Coffee shop", "basic":["coffee_shop", "cafe"], "cohort":"food"},
+    "restaurant": {"label":"Restaurant", "basic":["restaurant", "fast_food_restaurant", "casual_eatery", "food_court"], "cohort":"food"},
+    "salon": {"label":"Hair salon", "detail":["hair_salon", "beauty_salon", "barber"], "cohort":"services"},
+    "pizza": {"label":"Pizzeria", "detail":["pizza_restaurant"], "cohort":"food", "history":"restaurant"},
+    "sushi": {"label":"Sushi restaurant", "detail":["sushi_restaurant"], "cohort":"food", "history":"restaurant"},
+    "ramen": {"label":"Ramen shop", "detail":["ramen_restaurant"], "cohort":"food", "history":"restaurant"},
+    "bar": {"label":"Cocktail bar", "detail":["cocktail_bar"], "cohort":"food"}
+  }
+}

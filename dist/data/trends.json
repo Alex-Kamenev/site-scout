@@ -1,0 +1,93 @@
+{
+  "coffee": {
+    "keyword": "coffee shop",
+    "region": "Richmond-Petersburg, VA",
+    "period": "2025-11-29 to 2026-11-28",
+    "network": "Web Search",
+    "resolution": "City",
+    "source": "https://trends.google.com/trends/explore?date=2025-11-29%202026-11-28&geo=US-VA-556&q=coffee%20shop",
+    "csvSha256": "337ca0e34046891187d020de664b9122d17aa6578947405b3393d6833e409ace",
+    "indices": {
+      "Richmond": 96,
+      "Mechanicsville": 49
+    }
+  },
+  "restaurant": {
+    "keyword": "restaurants",
+    "region": "Richmond-Petersburg, VA",
+    "period": "2025-11-29 to 2026-11-28",
+    "network": "Web Search",
+    "resolution": "City",
+    "source": "https://trends.google.com/trends/explore?date=2025-11-29%202026-11-28&geo=US-VA-556&q=restaurants",
+    "csvSha256": "f51cbe030f09e54f006cc73ae96490ad6a97a04e1ee6fb972a7b066ef1f3deb1",
+    "indices": {
+      "Richmond": 55,
+      "Mechanicsville": 47
+    }
+  },
+  "salon": {
+    "keyword": "hair salon",
+    "region": "Richmond-Petersburg, VA",
+    "period": "2025-11-29 to 2026-11-28",
+    "network": "Web Search",
+    "resolution": "City",
+    "source": "https://trends.google.com/trends/explore?date=2025-11-29%202026-11-28&geo=US-VA-556&q=hair%20salon",
+    "csvSha256": "2ab1e2e73e8f39041e85f5bc176b1e13f91a05ea1e3050348610fb0ca528b5e9",
+    "indices": {
+      "Richmond": 70,
+      "Mechanicsville": 73
+    }
+  },
+  "pizza": {
+    "keyword": "pizza",
+    "region": "Richmond-Petersburg, VA",
+    "period": "2025-11-29 to 2026-11-28",
+    "network": "Web Search",
+    "resolution": "City",
+    "source": "https://trends.google.com/trends/explore?date=2025-11-29%202026-11-28&geo=US-VA-556&q=pizza",
+    "csvSha256": "57ed90783f671e98494bae157d97a75810e2f3e221d334acd0c2d3ec93e51cb6",
+    "indices": {
+      "Richmond": 59,
+      "Mechanicsville": null
+    }
+  },
+  "sushi": {
+    "keyword": "sushi",
+    "region": "Richmond-Petersburg, VA",
+    "period": "2025-11-29 to 2026-11-28",
+    "network": "Web Search",
+    "resolution": "City",
+    "source": "https://trends.google.com/trends/explore?date=2025-11-29%202026-11-28&geo=US-VA-556&q=sushi",
+    "csvSha256": "ad89106ac7485857f6481c8491c1262f56b4a376d372b7455855dfeb1871b9dd",
+    "indices": {
+      "Richmond": 81,
+      "Mechanicsville": 60
+    }
+  },
+  "ramen": {
+    "keyword": "ramen",
+    "region": "Richmond-Petersburg, VA",
+    "period": "2025-11-29 to 2026-11-28",
+    "network": "Web Search",
+    "resolution": "City",
+    "source": "https://trends.google.com/trends/explore?date=2025-11-29%202026-11-28&geo=US-VA-556&q=ramen",
+    "csvSha256": "3118f3aa749aefb626fdf549fbe3bb90c073b0f4397cdb1152400adf0f8f3868",
+    "indices": {
+      "Richmond": 87,
+      "Mechanicsville": 68
+    }
+  },
+  "bar": {
+    "keyword": "cocktail bar",
+    "region": "Richmond-Petersburg, VA",
+    "period": "2025-11-29 to 2026-11-28",
+    "network": "Web Search",
+    "resolution": "City",
+    "source": "https://trends.google.com/trends/explore?date=2025-11-29%202026-11-28&geo=US-VA-556&q=cocktail%20bar",
+    "csvSha256": "1631d4a624425d96f1eac9e742c73001f9a23297bbf9312ffafe5678d3241b7a",
+    "indices": {
+      "Richmond": 100,
+      "Mechanicsville": null
+    }
+  }
+}
