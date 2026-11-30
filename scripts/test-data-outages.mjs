@@ -14,7 +14,7 @@ const canonical = Object.fromEntries(Object.entries(files).map(([name, body]) =>
 const studyData = JSON.parse(await readFile(dataUrl('study.json')));
 
 /** Serve checked-in data through real Response streams with targeted faults. */
-async function loadWith(faults = {}) {
+async function loadWith(faults = {}, requested = names) {
   const originalFetch = globalThis.fetch;
   const requests = [];
   globalThis.fetch = async url => {
@@ -26,8 +26,8 @@ async function loadWith(faults = {}) {
     return new Response(body, {status, headers: {'Content-Type': mime}});
   };
   try {
-    const snapshot = await loadSnapshot();
-    assert.deepEqual(requests.sort(), names.map(name => dataUrl(`data/${name}.json`).href).sort());
+    const snapshot = await loadSnapshot(requested);
+    assert.deepEqual(requests.sort(), requested.map(name => dataUrl(`data/${name}.json`).href).sort());
     return snapshot;
   } finally {
     globalThis.fetch = originalFetch;
@@ -78,6 +78,18 @@ const healthy = await loadWith();
 validateSnapshot(healthy);
 assertRecovery(healthy, []);
 
+const standardBrief = await loadWith({basemap: {error: new Error('unrelated outage')}}, ['zoning', 'market']);
+assert.deepEqual(standardBrief, {market: canonical.market, zoning: canonical.zoning, unavailable: []});
+const mappedBrief = await loadWith({market: {status: 404, body: null}}, ['zoning', 'places', 'market']);
+assert.deepEqual(mappedBrief, {
+  places: canonical.places, market: canonical.market, zoning: canonical.zoning, unavailable: ['market'],
+});
+const ranking = await loadWith({traffic: {status: 404, body: null}}, ['access', 'trends', 'market', 'places']);
+assert.deepEqual(ranking, {
+  places: canonical.places, market: canonical.market, trends: canonical.trends, access: canonical.access, unavailable: [],
+});
+await assert.rejects(loadSnapshot(['missing-definition']), /Unknown data file requested/);
+
 for (const name of names) {
   assertRecovery(await loadWith({[name]: {status: 404, body: null}}), [name]);
   assertRecovery(await loadWith({[name]: {body: '{}'}}), [name]);
@@ -94,3 +106,4 @@ const allMissing = Object.fromEntries(names.map(name => [name, {status: 404, bod
 assertRecovery(await loadWith(allMissing), names);
 
 console.log(`Passed ${names.length} isolated 404s, ${names.length} invalid datasets, four response faults, and a full data outage.`);
+console.log('Verified brief and Build notes request only their inputs and keep listing fallback behavior.');

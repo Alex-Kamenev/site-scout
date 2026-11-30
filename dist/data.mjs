@@ -285,16 +285,19 @@ async function fetchDataset(name, limit) {
   return parseData(content, name);
 }
 
-/** Keep serving available evidence and the packaged listing catalog when individual requests fail. */
-export async function loadSnapshot() {
-  const names = Object.keys(checks);
+/** Load the files a page uses. Include market when requesting trends, access, zoning, or demographics. */
+export async function loadSnapshot(requested = Object.keys(checks)) {
+  const wanted = new Set(requested);
+  const names = Object.keys(checks).filter(name => wanted.has(name));
+  if (names.length !== wanted.size) throw new Error('Unknown data file requested.');
+  // Validate in dependency order even when requests finish in a different order.
   const results = await Promise.allSettled(names.map(name => fetchDataset(name, inputLimits.dataBytes[name])));
   const snapshot = {};
   const unavailable = [];
   const fallbacks = {
-    places: {release: study.release, bounds: study.bounds, records: []},
-    basemap: {release: study.release, roads: [], water: []},
-    market: structuredClone(marketBackup),
+    places: () => ({release: study.release, bounds: study.bounds, records: []}),
+    basemap: () => ({release: study.release, roads: [], water: []}),
+    market: () => structuredClone(marketBackup),
   };
   for (const [index, name] of names.entries()) {
     const result = results[index];
@@ -308,7 +311,7 @@ export async function loadSnapshot() {
       }
     }
     unavailable.push(name);
-    snapshot[name] = fallbacks[name] ?? null;
+    snapshot[name] = fallbacks[name]?.() ?? null;
   }
   return {...snapshot, unavailable};
 }

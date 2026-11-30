@@ -60,7 +60,7 @@ python scripts/check_catalog.py
 python scripts/check_navigation.py
 ```
 
-With the local server running, use `python scripts/smoke.py http://127.0.0.1:8765/` to check served routes and data. Run `node scripts/check-release.mjs --benchmark` to compare heat-grid calculations and timings.
+With the local server running, use `python scripts/smoke.py http://127.0.0.1:8765/` to check served routes, app files, and data. Run `node scripts/check-release.mjs --benchmark` to compare heat-grid results and timings.
 
 ## Refresh data and assets
 

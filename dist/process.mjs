@@ -33,9 +33,9 @@ function drawRanks(leases) {
 
 /** Verify this served release and recalculate its public example with the shared model. */
 async function checkRelease() {
-  const {places, market, trends, access, unavailable} = await loadSnapshot();
+  const {places, market, trends, access, unavailable} = await loadSnapshot(['places', 'market', 'trends', 'access']);
   if (unavailable.length) {
-    report.textContent = `This example needs the full snapshot. ${unavailable.length} data files could not load.`;
+    report.textContent = `This example is missing ranking data (${unavailable.length} files).`;
     return;
   }
   const result = rankLeases({catalog: market, places: marketPlaces(places.records, study.defaultCategory),

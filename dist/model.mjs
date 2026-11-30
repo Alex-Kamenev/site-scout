@@ -26,20 +26,22 @@ export function marketPlaces(records, category, {closed = false} = {}) {
   });
 }
 
+const latitudePadding = radius => radius / 68.9;
+
 /** Score sites with a full search radius and enough mapped examples of that business type. */
-export function scoreSite(site, places, radius, bounds, {collect = true} = {}) {
+export function scoreSite(site, places, radius, bounds, {collect = true, categorySize} = {}) {
   const {longitude, latitude} = site;
   const [west, south, east, north] = bounds;
-  const latPadding = radius / 68.9;
+  const latPadding = latitudePadding(radius);
   const lonPadding = radius / (68.9 * Math.cos(radians(latitude)));
   const complete = longitude - lonPadding >= west && longitude + lonPadding <= east && latitude - latPadding >= south && latitude + latPadding <= north;
   const competitors = [];
   let activity = 0;
   let competitorCount = 0;
-  let categoryCount = 0;
+  let categoryCount = categorySize ?? 0;
   let nearest = null;
   for (const place of places) {
-    if (place.competitor) categoryCount += 1;
+    if (categorySize === undefined && place.competitor) categoryCount += 1;
     if (Math.abs(place.latitude - latitude) > latPadding || Math.abs(place.longitude - longitude) > lonPadding) continue;
     const miles = distanceMiles(site, place);
     if (miles > radius) continue;
@@ -49,15 +51,37 @@ export function scoreSite(site, places, radius, bounds, {collect = true} = {}) {
       if (collect) competitors.push({...place, miles});
     } else activity += 1;
   }
-  competitors.sort((a, b) => a.miles - b.miles || a.name.localeCompare(b.name));
-  const density = competitorCount / (Math.PI * radius ** 2);
-  const activityFit = clamp(Math.log1p(activity / (Math.PI * radius ** 2)) / Math.log1p(scoring.activityDensityCap), 0, 1);
+  if (collect) competitors.sort((a, b) => a.miles - b.miles || a.name.localeCompare(b.name));
+  const area = Math.PI * radius ** 2;
+  const density = competitorCount / area;
+  const activityFit = clamp(Math.log1p(activity / area) / Math.log1p(scoring.activityDensityCap), 0, 1);
   const room = scoring.neighborDensityWeight / (1 + density / scoring.competitorDensityHalfWeight) +
     (1 - scoring.neighborDensityWeight) * clamp((nearest ?? radius) / radius, 0, 1);
   // A flat empty area offers too little evidence for a site ranking.
   const score = complete && categoryCount >= scoring.minimumCategoryPlaces && (activity + competitorCount) >= scoring.minimumSignals ?
     100 * (scoring.activityWeight * activityFit + (1 - scoring.activityWeight) * room) : null;
   return {score, complete, competitors, activity, nearest, categoryCount};
+}
+
+/** Reuse the latitude filter across each row without changing the order cells are drawn. */
+export function buildHeatGrid(places, radius, bounds, step) {
+  const [west, south, east, north] = bounds;
+  const categorySize = places.reduce((total, place) => place.competitor ? total + 1 : total, 0);
+  if (categorySize < scoring.minimumCategoryPlaces) return [];
+  const options = {collect: false, categorySize};
+  const pad = latitudePadding(radius);
+  const rows = [];
+  for (let latitude = south + step; latitude <= north - step; latitude += step) {
+    rows.push({latitude, nearby: places.filter(place => Math.abs(place.latitude - latitude) <= pad)});
+  }
+  const cells = [];
+  for (let longitude = west + step; longitude <= east - step; longitude += step) {
+    for (const {latitude, nearby} of rows) {
+      const {score} = scoreSite({longitude, latitude}, nearby, radius, bounds, options);
+      if (score !== null) cells.push({longitude, latitude, score});
+    }
+  }
+  return cells;
 }
 
 export function leaseCost(lease, listings) {
@@ -96,11 +120,12 @@ export function estimateLeaseCost(listedBase, extras = {}) {
 
 /** Estimate required sales from user assumptions and a published base rent. */
 export function breakEven(baseRent, {ticket, variableCost, fixed, days}) {
-  const values = [baseRent, ticket, variableCost, fixed, days];
-  if (values.some(value => !Number.isFinite(value) || value < 0 || value > leaseCostLimit) ||
-      ticket - variableCost < 0.01 || !Number.isInteger(days) || days < 1 || days > 31) return null;
-  const contribution = ticket - variableCost;
-  const transactions = Math.ceil((baseRent + fixed) / contribution);
+  const amounts = [baseRent, ticket, variableCost, fixed].map(leaseCents);
+  if (amounts.includes(null) || !Number.isInteger(days) || days < 1 || days > 31) return null;
+  const [rentCents, ticketCents, variableCents, fixedCents] = amounts;
+  const contribution = ticketCents - variableCents;
+  if (contribution <= 0) return null;
+  const transactions = Math.ceil((rentCents + fixedCents) / contribution);
   const transactionsPerDay = Math.ceil(transactions / days);
-  return {transactions, transactionsPerDay, revenuePerMonth: transactions * ticket};
+  return {transactions, transactionsPerDay, revenuePerMonth: transactions * ticketCents / 100};
 }

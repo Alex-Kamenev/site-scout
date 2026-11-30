@@ -1,11 +1,10 @@
-import {clamp, scoreSite} from './model.mjs';
+import {buildHeatGrid, clamp} from './model.mjs';
 import {study, trafficBands} from './config.mjs';
 
 const origin = study.center;
 const cosLat = Math.cos(origin[1] * Math.PI / 180);
 const step = study.heatStep;
 const colors = ['#dcebd5', '#c7e4c5', '#a7d8b0', '#82c6a3', '#5bb493', '#31977e', '#157967'];
-const scoreOnly = Object.freeze({collect: false});
 const compact = new Intl.NumberFormat('en-US', {notation: 'compact', maximumFractionDigits: 1});
 const countFormat = new Intl.NumberFormat('en-US');
 
@@ -113,15 +112,6 @@ export function createMap({map, canvas, overlay, trafficOverlay, base, bounds, t
     queueDraw();
   }
 
-  function computeHeat(places, radius) {
-    heat = [];
-    for (let longitude = bounds[0] + step; longitude <= bounds[2] - step; longitude += step) {
-      for (let latitude = bounds[1] + step; latitude <= bounds[3] - step; latitude += step) {
-        const {score} = scoreSite({longitude, latitude}, places, radius, bounds, scoreOnly);
-        if (score !== null) heat.push({longitude, latitude, score});
-      }
-    }
-  }
 
   function pin(item, lease) {
     const button = document.createElement('button');
@@ -316,7 +306,7 @@ export function createMap({map, canvas, overlay, trafficOverlay, base, bounds, t
     trafficOverlay.hidden = view.layer !== 'traffic';
     if (trafficChanged) selectTraffic(view.trafficId);
     if (view.layer === 'fit' && (lastPlaces !== view.places || lastRadius !== view.radius)) {
-      computeHeat(view.places, view.radius);
+      heat = buildHeatGrid(view.places, view.radius, bounds, step);
       lastPlaces = view.places;
       lastRadius = view.radius;
     }

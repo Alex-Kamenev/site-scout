@@ -26,7 +26,7 @@ flowchart LR
 
 ### Data and failure handling
 
-Offline extractors clip Overture roads and water and select Places tags for the study area. Runtime validation checks bounds, units, IDs, and allowed source hosts. Per-file limits and timeouts contain failures. A missing street layer still leaves storefront pins. Missing places suspend competition scores. A missing listing file falls back to the generated dated catalog. The map reuses road and water paths, recomputes the heat layer only when category or radius changes, and reuses measurements when only the budget changes.
+Offline extractors clip Overture roads and water and select Places tags for the study area. Runtime validation checks bounds, units, IDs, and allowed source hosts. Each page requests the data it uses. The Launch brief usually reads listings and zoning and adds Places for a mapped business type. Build notes reads the four ranking inputs. Per-file limits and timeouts contain failures. A missing listing file falls back to the generated dated catalog. The map reuses road and water paths, filters nearby candidates once per heat-grid row, and recalculates the heat grid when the category or radius changes.
 
 Zoning records join official parcels and districts to storefront IDs. VDOT traffic features keep their original record ID, count year, and quality code. Both appear as supporting information alongside the lease rank.
 
@@ -57,7 +57,7 @@ The browser renders source and draft text as text nodes, restricts source links 
 
 1. Run the [release checks](../README.md#release-checks) from the source folder. Try the map, comparison, and launch brief with the local server.
 2. Commit the release in the dedicated Site Scout repository. Upload the contents of `dist/` to the `site-scout-richmond` Cloudflare Pages project. Put `index.html` at the archive root and include `_headers` for the production response headers. [Source repository](https://github.com/Alex-Kamenev/site-scout) · [Cloudflare Pages Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/)
-3. Run `python scripts/smoke.py https://site-scout-richmond.pages.dev/`. Then open the public URL in a fresh browser session and check the intro, the storefront comparison, and the route back from the launch brief. Record the source commit, deployment, and data release.
+3. Run `python scripts/smoke.py https://site-scout-richmond.pages.dev/ --verify-headers`. Then open the public URL in a fresh browser session and check the intro, the storefront comparison, and the route back from the launch brief. Record the source commit, deployment, and data release.
 4. If those checks fail, roll back to the last passing production deployment in Cloudflare Pages and repeat them. [Cloudflare Pages rollback](https://developers.cloudflare.com/pages/configuration/rollbacks/)
 
 ## Proposed design for growth

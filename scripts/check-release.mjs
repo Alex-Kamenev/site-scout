@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile, readdir} from 'node:fs/promises';
 import {csp, concepts, financeExample, inputLimits, scoring, study} from '../dist/config.mjs';
 import {parseData, validateSnapshot} from '../dist/data.mjs';
-import {breakEven, estimateLeaseCost, leaseCost, leaseCostLimit, marketPlaces, scoreSite} from '../dist/model.mjs';
+import {breakEven, buildHeatGrid, estimateLeaseCost, leaseCost, leaseCostLimit, marketPlaces, scoreSite} from '../dist/model.mjs';
 import {measureLeases, rankLeases} from '../dist/rank.mjs';
 import {draft, parseAngle, selectOnDevice} from '../dist/advice.mjs';
 import {briefHref, loadLeaseEstimates, saveLeaseEstimates, storefrontHref, validateSalesMix, validateSelection} from '../dist/session.mjs';
@@ -140,6 +140,10 @@ const belmont = leaseCost(market.leases.find(lease => lease.id === 'belmont'), m
 assert.deepEqual(breakEven(belmont.base, financeExample), {transactions: 576, transactionsPerDay: 23, revenuePerMonth: 9216});
 assert.equal(breakEven(null, financeExample), null);
 assert.equal(breakEven(belmont.base, {...financeExample, ticket: financeExample.variableCost}), null);
+assert.deepEqual(breakEven(2115.05, {ticket: 9.01, variableCost: 3.23, fixed: 1352.95, days: 30}),
+  {transactions: 600, transactionsPerDay: 20, revenuePerMonth: 5406});
+assert.deepEqual(breakEven(1, {ticket: .11, variableCost: .10, fixed: 0, days: 1}),
+  {transactions: 100, transactionsPerDay: 100, revenuePerMonth: 11});
 assert.equal(leaseCostLimit, salesLimits.rent);
 const includedLeaseCosts = {leaseCharges: 0, tenantCosts: 0};
 assert.deepEqual(estimateLeaseCost(belmont.base, {leaseCharges: 320.15, tenantCosts: 150.15, signingCash: 2000}), {
@@ -319,30 +323,49 @@ assert.equal(released, true);
 assert.equal(await selectOnDevice({availability: async () => 'downloadable', create: async () => assert.fail('Unexpected download')}, context), null);
 console.log('Verified release assets, parcel and tract links, taxes, VDOT counts, lease rankings, lease costs, sales mix, and launch ad output.');
 
+const [west, south, east, north] = study.bounds;
+const step = study.heatStep;
+const points = [];
+for (let longitude = west + step; longitude <= east - step; longitude += step) {
+  for (let latitude = south + step; latitude <= north - step; latitude += step) points.push({longitude, latitude});
+}
+const summaryOnly = {collect: false};
+function referenceGrid(records, radius) {
+  const cells = [];
+  for (const point of points) {
+    const {score} = scoreSite(point, records, radius, study.bounds, summaryOnly);
+    if (score !== null) cells.push({...point, score});
+  }
+  return cells;
+}
+const gridConcepts = [study.defaultCategory, 'restaurant'];
+for (const concept of gridConcepts) {
+  const records = marketPlaces(places.records, concept);
+  for (const [radius] of study.radiusOptions) {
+    assert.deepEqual(buildHeatGrid(records, radius, study.bounds, step), referenceGrid(records, radius), `${concept}, ${radius} mi`);
+  }
+}
+console.log(`Heat grid matched the original scoring and drawing order for ${points.length * gridConcepts.length * study.radiusOptions.length} cells.`);
+
 if (process.argv.includes('--benchmark')) {
-  const [west, south, east, north] = study.bounds;
-  const step = study.heatStep;
-  const grid = [];
-  for (let longitude = west + step; longitude <= east - step; longitude += step) {
-    for (let latitude = south + step; latitude <= north - step; latitude += step) grid.push({longitude, latitude});
-  }
-  const records = marketPlaces(places.records, 'restaurant');
-  const time = collect => {
+  const time = run => {
     const start = performance.now();
-    const scores = grid.map(point => scoreSite(point, records, 1, study.bounds, {collect}).score);
-    return {scores, ms: performance.now() - start};
+    run();
+    return performance.now() - start;
   };
-  time(true);
-  time(false);
-  const full = [];
-  const summary = [];
-  for (let run = 0; run < 5; run++) {
-    const a = time(true);
-    const b = time(false);
-    assert.deepEqual(a.scores, b.scores);
-    full.push(a.ms);
-    summary.push(b.ms);
-  }
   const median = samples => samples.sort((a, b) => a - b)[2].toFixed(1);
-  console.log(`Heat grid (${grid.length} cells), 5-run median: ${median(full)} ms with detail, ${median(summary)} ms summary. All scores match.`);
+  for (const [category, radius] of [[study.defaultCategory, study.defaultRadius], ['restaurant', 1]]) {
+    const records = marketPlaces(places.records, category);
+    const before = () => referenceGrid(records, radius);
+    const after = () => buildHeatGrid(records, radius, study.bounds, step);
+    before();
+    after();
+    const baseline = [];
+    const optimized = [];
+    for (let run = 0; run < 5; run++) {
+      baseline.push(time(before));
+      optimized.push(time(after));
+    }
+    console.log(`Heat grid, ${category} at ${radius} mi, 5-run median: ${median(baseline)} ms original loop, ${median(optimized)} ms optimized.`);
+  }
 }

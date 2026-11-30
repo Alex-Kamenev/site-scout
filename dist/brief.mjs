@@ -12,9 +12,11 @@ async function start() {
   const from = params.get('from');
   const fromSales = from === 'sales';
   const selection = fromSales || from === 'map' ? loadSelection() : null;
-  const {market, places, zoning} = await loadSnapshot();
   const conceptId = selection?.concept ?? study.defaultCategory;
-  const concept = concepts[conceptId]?.label ?? buildBusinessCatalog(places.records).find(item => item.id === conceptId)?.label ??
+  const standardLabel = concepts[conceptId]?.label;
+  const files = standardLabel ? ['market', 'zoning'] : ['places', 'market', 'zoning'];
+  const {market, places, zoning} = await loadSnapshot(files);
+  const concept = standardLabel ?? buildBusinessCatalog(places.records).find(item => item.id === conceptId)?.label ??
     concepts[study.defaultCategory].label;
   const leaseId = params.get('storefront') ?? selection?.leaseId ?? 'belmont';
   const lease = market.leases.find(item => item.id === leaseId);
