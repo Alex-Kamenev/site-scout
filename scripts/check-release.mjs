@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile, readdir} from 'node:fs/promises';
 import {csp, concepts, financeExample, inputLimits, scoring, study} from '../dist/config.mjs';
 import {parseData, validateSnapshot} from '../dist/data.mjs';
-import {breakEven, buildHeatGrid, estimateLeaseCost, leaseCost, leaseCostLimit, marketPlaces, scoreSite} from '../dist/model.mjs';
+import {breakEven, buildHeatGrid, estimateLeaseCost, leaseCost, leaseCostLimit, marketPlaces, monthlyBaseRent, scoreSite} from '../dist/model.mjs';
 import {measureLeases, rankLeases} from '../dist/rank.mjs';
 import {draft, parseAngle, selectOnDevice} from '../dist/advice.mjs';
 import {briefHref, loadLeaseEstimates, saveLeaseEstimates, storefrontHref, validateSalesMix, validateSelection} from '../dist/session.mjs';
@@ -137,6 +137,9 @@ assert.equal(marketPlaces(places.records, 'restaurant', {closed: true}).length, 
 assert.doesNotMatch((await read('index.html')).toString(), /type="file"|demand-dialog|Try example demand/);
 
 const belmont = leaseCost(market.leases.find(lease => lease.id === 'belmont'), market.leases);
+assert.equal(monthlyBaseRent({annualRate: 20, sqft: 934}), 20 * 934 / 12);
+assert.equal(monthlyBaseRent({annualRate: null, sqft: 934}), null);
+assert.equal(monthlyBaseRent({annualRate: 20, sqft: null}), null);
 assert.deepEqual(breakEven(belmont.base, financeExample), {transactions: 576, transactionsPerDay: 23, revenuePerMonth: 9216});
 assert.equal(breakEven(null, financeExample), null);
 assert.equal(breakEven(belmont.base, {...financeExample, ticket: financeExample.variableCost}), null);
@@ -240,6 +243,10 @@ assert.equal(rankLeases({...rankInputs, search: {indices: {Richmond: 96}}}).useS
 assert.equal(rankLeases({...rankInputs, budget: 0, search: trends.coffee}).ranked.length, 0);
 const withAccess = rankLeases({...rankInputs, search: trends.coffee, access: access.sites});
 assert.equal(withAccess.useAccess, true);
+const accessOnly = rankLeases({...rankInputs, access: access.sites});
+assert.deepEqual(accessOnly.ranked.map(({id, before, after}) => [id, before, after]), [
+  ['belmont', 2, 2], ['stonewall', 1, 1], ['clay', 4, 4], ['cary-place', 3, 3],
+]);
 assert.equal(withAccess.ranked[0].id, 'belmont');
 assert.ok(withAccess.ranked.find(lease => lease.id === 'clay').accessScore > withAccess.ranked.find(lease => lease.id === 'stonewall').accessScore);
 assert.equal(rankLeases({...rankInputs, search: trends.coffee, access: {belmont: access.sites.belmont}}).useAccess, false);

@@ -1,4 +1,4 @@
-import {leaseCost} from './model.mjs';
+import {monthlyBaseRent} from './model.mjs';
 import {setupLeaseEditor} from './lease-editor.mjs';
 import {compareSalesMix, salesLimits} from './sales-model.mjs';
 import {briefHref, loadSalesMix, saveSalesMix} from './session.mjs';
@@ -132,7 +132,7 @@ function breakdownRows(sites, rentLabel) {
 
 /** Compare monthly occupancy and editable sales scenarios, independently of the map ranking. */
 export function setupSalesMix(market, {restore = false, demographics, onTest, onLeaseCostChange} = {}) {
-  const listings = market.leases.map(lease => ({...lease, baseRent: leaseCost(lease, market.leases).base}));
+  const listings = market.leases.map(lease => ({...lease, baseRent: monthlyBaseRent(lease)}));
   if (listings.length < 2) return {selectStorefront: () => false};
   const byId = new Map(listings.map(lease => [lease.id, lease]));
   const restored = restore ? loadSalesMix() : null;

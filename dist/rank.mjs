@@ -2,6 +2,7 @@ import {scoring} from './config.mjs';
 import {leaseCost, scoreSite} from './model.mjs';
 
 const by = field => (a, b) => b[field] - a[field] || a.id.localeCompare(b.id);
+const positions = ordered => new Map(ordered.map(({id}, index) => [id, index + 1]));
 
 /** Precompute address-level facts that are independent of budget and search interest. */
 export function measureLeases({catalog, places, radius, bounds}) {
@@ -38,9 +39,10 @@ export function rankLeases({catalog, places, radius, bounds, budget, search, mea
     lease.combined = useSearch ? (1 - scoring.searchWeight) * lease.baseScore + scoring.searchWeight * lease.index : lease.baseScore;
     lease.finalScore = useAccess ? (1 - scoring.leaseAccessWeight) * lease.combined + scoring.leaseAccessWeight * lease.accessScore : lease.combined;
   }
-  const basePositions = new Map([...eligible].sort(by('baseScore')).map((lease, index) => [lease.id, index + 1]));
-  const searchPositions = new Map(eligible.sort(by('combined')).map((lease, index) => [lease.id, index + 1]));
-  const ranked = eligible.sort(by('finalScore')).map((lease, index) => ({
+  const basePositions = positions(eligible.sort(by('baseScore')));
+  const searchPositions = useSearch ? positions(eligible.sort(by('combined'))) : basePositions;
+  if (useAccess) eligible.sort(by('finalScore'));
+  const ranked = eligible.map((lease, index) => ({
     ...lease, before: basePositions.get(lease.id), after: searchPositions.get(lease.id), finalRank: index + 1,
   }));
   return {useSearch, useAccess, ranked, unranked: entries.filter(lease => lease.baseScore === null)};

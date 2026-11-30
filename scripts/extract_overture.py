@@ -32,16 +32,15 @@ def write(name, value):
     print(f"{out.name}: {out.stat().st_size:,} bytes", flush=True)
 
 
-def geometry(raw):
-    feature = json.loads(raw)
-
+def geometry(feature):
+    """Round coordinates in decoded GeoJSON, including nested collections."""
     def round_coords(value):
         if isinstance(value, list):
             return [round_coords(item) for item in value]
         return round(value, 5)
 
     if feature["type"] == "GeometryCollection":
-        return {"type": feature["type"], "geometries": [geometry(json.dumps(g)) for g in feature["geometries"]]}
+        return {"type": feature["type"], "geometries": [geometry(child) for child in feature["geometries"]]}
     return {"type": feature["type"], "coordinates": round_coords(feature["coordinates"])}
 
 
@@ -64,8 +63,8 @@ def extract_basemap(db, bounds, road_classes, road_tolerance, water_tolerance, m
         ORDER BY id
     """, [water_tolerance, path("base", "water"), minimum_water_area]).fetchall()
     return {
-        "roads": [[kind, geometry(geo)] for kind, geo in roads],
-        "water": [geometry(row[0]) for row in water],
+        "roads": [[kind, geometry(json.loads(geo))] for kind, geo in roads],
+        "water": [geometry(json.loads(value)) for (value,) in water],
     }
 
 

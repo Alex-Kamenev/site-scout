@@ -84,14 +84,18 @@ export function buildHeatGrid(places, radius, bounds, step) {
   return cells;
 }
 
+/** Convert a priced listing's annual rate per square foot to monthly base rent. */
+export function monthlyBaseRent({annualRate, sqft}) {
+  return annualRate > 0 && sqft > 0 ? annualRate * sqft / 12 : null;
+}
+
 export function leaseCost(lease, listings) {
-  const base = lease.annualRate > 0 && lease.sqft > 0 ? lease.annualRate * lease.sqft / 12 : null;
   const peers = listings.filter(item => item.id !== lease.id && item.basis && item.basis === lease.basis && item.annualRate > 0)
     .map(item => item.annualRate).sort((a, b) => a - b);
   const middle = Math.floor(peers.length / 2);
   const median = peers.length >= scoring.minimumLeasePeers ? (peers[middle] + peers[Math.floor((peers.length - 1) / 2)]) / 2 : null;
   const rateDifference = median !== null && lease.annualRate > 0 ? (lease.annualRate / median - 1) * 100 : null;
-  return {base, median, rateDifference, peers: peers.length};
+  return {base: monthlyBaseRent(lease), median, rateDifference, peers: peers.length};
 }
 
 export const leaseCostLimit = 10_000_000;
