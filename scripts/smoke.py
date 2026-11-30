@@ -4,7 +4,7 @@ import argparse
 import json
 from time import perf_counter
 from urllib.parse import urljoin, urlsplit
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 
 def probe(base):
@@ -30,7 +30,8 @@ def probe(base):
     origin = urlsplit(base).netloc
     for path, (mime, marker, limit) in targets.items():
         start = perf_counter()
-        with urlopen(urljoin(base, path), timeout=8) as response:
+        request = Request(urljoin(base, path), headers={"User-Agent": "SiteScoutReleaseCheck/1.0"})
+        with urlopen(request, timeout=8) as response:
             final = urlsplit(response.url)
             body = response.read(limit + 1)
             served_mime = response.headers.get_content_type()
