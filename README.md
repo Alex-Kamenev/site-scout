@@ -1,14 +1,24 @@
 # Site Scout
 
-I built Site Scout for Valid's take-home. It helps a small business owner compare Richmond storefronts before signing a lease. Overture Maps supplies the nearby businesses and streets used for competition and travel estimates.
+Site Scout helps small business owners find a storefront in Richmond, understand what it would cost to operate there, and test local demand before signing a lease.
 
-[Open the live demo](https://site-scout-richmond.pages.dev/)
+[Open the live app](https://site-scout-richmond.pages.dev/)
 
-## Try it in two minutes
+## Why I built it
 
-1. [Open the comparison with Jackson Ward selected](https://site-scout-richmond.pages.dev/?storefront=clay#sales-mix).
-2. Set **Space B** to **Belmont on Broad, Suite J**. Compare nearby coffee shops, estimated rent, and what the example sales leave for other bills.
-3. Change an order or lease estimate, then choose **Plan a test** for the space you want to investigate.
+Choosing a storefront means pulling together listings, a map, and a budget. I wanted to put those decisions in one place and help owners gather some evidence before taking on a lease.
+
+## What you can do
+
+1. **Scout locations.** Pick a business type and rent budget, then see nearby competitors, travel reach, and zoning details.
+2. **Work through the numbers.** Compare asking rents and change the order, price, and cost assumptions to see what each space would need to sell.
+3. **Test demand.** Set a target, then log actual walk-ins, paid preorders, or delivery orders before deciding whether to move forward.
+
+## Design choices
+
+- **Overture supplies the map and the analysis.** Places drive the nearby-business counts. Roads power the map and help estimate how many people can reach each location. The app ships a dated extract so the same inputs produce the same results. [Extraction script](scripts/extract_overture.py)
+- **One market, eight sourced listings.** I focused on Richmond so I could trace each property to its listing and supporting data. A dated listing needs a broker check before you act on it.
+- **A static first version.** The browser runs the calculations and stores test results locally. Live listing feeds, accounts, and cross-device sharing were outside the first version.
 
 ## Run locally
 
@@ -18,16 +28,10 @@ From the repo root, run this with Python 3 and open [localhost:8765](http://127.
 python -m http.server 8765 --bind 127.0.0.1 --directory dist
 ```
 
-## Find your way around
-
-| Start here | What you'll find |
-| --- | --- |
-| [`dist/`](dist/) | Browser source, data, and assets. Cloudflare serves this folder directly. |
-| [`scripts/`](scripts/) | Data imports and release checks. |
-| [Architecture](docs/architecture.md) | Entry points, data flow, and ranking rules. |
-| [Data sources](docs/data-sources.md) | What ships, where it comes from, and how to refresh it. |
-| [Roadmap](ROADMAP.md) | What I'd add as usage and new markets justify it. |
+The app lives in [`dist/`](dist/). Data imports and checks live in [`scripts/`](scripts/).
 
 ## Release checks
 
 [Run the local checks, deploy, and smoke-test production](docs/release.md).
+
+[Architecture](docs/architecture.md) · [Data sources](docs/data-sources.md) · [Roadmap](ROADMAP.md)
