@@ -42,7 +42,7 @@ h1 { font-size: clamp(2.15rem, 4.15vw, 4rem); font-weight: 720; letter-spacing: 
   mask-composite: intersect;
 }
 .filters { margin: 0 0 .75rem; display: flex; flex-wrap: wrap; align-items: end; gap: .8rem 1rem; }
-.filters label { display: grid; flex: 1 1 170px; max-width: 270px; gap: .35rem; font-size: .88rem; font-weight: 650; }
+.filters label { display: grid; grid-template-columns: minmax(0, 1fr); flex: 1 1 170px; max-width: 270px; gap: .35rem; font-size: .88rem; font-weight: 650; }
 .filters select, .budget-input, .button { min-height: 45px; border: 1px solid #c5d3cd; border-radius: 8px; padding: .55rem .72rem; background: #fff; color: var(--ink); }
 .filters select { appearance: none; padding-right: 2.2rem; background-image: linear-gradient(45deg, transparent 50%, #456462 50%), linear-gradient(135deg, #456462 50%, transparent 50%); background-position: calc(100% - 17px) 20px, calc(100% - 12px) 20px; background-size: 5px 5px; background-repeat: no-repeat; }
 .budget-input { display: flex; gap: .35rem; align-items: center; }
