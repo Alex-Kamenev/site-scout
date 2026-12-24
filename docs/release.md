@@ -56,4 +56,4 @@ Revert the faulty commit and push. The workflow checks and publishes the previou
 
 ## Another host
 
-`dist/` works on any static host. On one that reads [`_headers`](../dist/_headers), such as Cloudflare Pages, add `--verify-headers` to the smoke command to check the response headers too. The earlier upload at `site-scout-richmond.pages.dev` is separate. A push here does not update it.
+`dist/` works on any static host. On one that reads [`_headers`](../dist/_headers), such as Cloudflare Pages, add `--verify-headers` to the smoke command to check the response headers too. The earlier address, `site-scout-richmond.pages.dev`, redirects to the GitHub Pages address.
