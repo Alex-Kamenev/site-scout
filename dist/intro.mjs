@@ -300,10 +300,12 @@ export function startCityIntro({replay = false} = {}) {
   icon.alt = '';
   title.append(icon, 'Site Scout');
   const panel = createGuide(!motion.matches);
-  const narration = document.createElement('audio');
-  narration.hidden = true;
-  narration.src = new URL('./assets/scout-guide.mp3?v=11', import.meta.url).href;
-  screen.append(canvas, title, panel, narration);
+  const narration = replay ? document.createElement('audio') : null;
+  screen.append(canvas, title, panel);
+  if (narration) {
+    narration.hidden = true;
+    screen.append(narration);
+  }
 
   let width;
   let height;
@@ -335,7 +337,7 @@ export function startCityIntro({replay = false} = {}) {
   function reveal() {
     if (phase !== 'guide') return;
     phase = 'reveal';
-    narration.pause();
+    narration?.pause();
     if (!motion.matches) matchHero(screen);
     screen.classList.add('city-intro-reveal');
     setDeadline(() => finish(true), motion.matches ? 0 : revealDuration);
@@ -363,7 +365,7 @@ export function startCityIntro({replay = false} = {}) {
   function finish(restoreFocus = false) {
     if (phase === 'closed') return;
     phase = 'closed';
-    narration.pause();
+    narration?.pause();
     cancelAnimationFrame(frame);
     clearTimeout(timeout);
     window.removeEventListener('resize', resize);
@@ -414,13 +416,13 @@ export function startCityIntro({replay = false} = {}) {
     finish(true);
   });
   screen.addEventListener('click', () => finish(true));
-  narration.addEventListener('playing', () => {
+  narration?.addEventListener('playing', () => {
     if (phase !== 'flyover' && phase !== 'guide') return;
     narrating = true;
     if (phase === 'guide') setRevealDeadline();
   });
-  narration.addEventListener('ended', reveal);
-  narration.addEventListener('error', () => {
+  narration?.addEventListener('ended', reveal);
+  narration?.addEventListener('error', () => {
     if (!narrating) return;
     narrating = false;
     if (phase === 'guide') setRevealDeadline();
@@ -445,6 +447,8 @@ export function startCityIntro({replay = false} = {}) {
     setDeadline(() => finish(true), 3500);
     frame = requestAnimationFrame(tick);
   }
-  // A browser can reject audible autoplay before the visitor interacts.
-  narration.play().catch(() => {});
+  if (narration) {
+    narration.src = new URL('./assets/scout-guide.mp3?v=12', import.meta.url).href;
+    narration.play().catch(() => {});
+  }
 }

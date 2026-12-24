@@ -3,7 +3,7 @@ import {setupBusinessBrowser} from './business-browser.mjs';
 import {buildBusinessCatalog, foodAndDrinkIdeas} from './business-catalog.mjs';
 import {loadSnapshot} from './data.mjs';
 import {setupDemandLog} from './demand.mjs';
-import {startCityIntro} from './intro.mjs?v=11';
+import {startCityIntro} from './intro.mjs?v=12';
 import {breakEven, clamp, distanceMiles, marketPlaces, scoreSite} from './model.mjs';
 import {createMap} from './map.mjs';
 import {measureLeases, rankLeases} from './rank.mjs';
