@@ -2,13 +2,13 @@
 
 [Back to the README](../README.md)
 
-Site Scout is a static app built with HTML, CSS, and JavaScript modules. Python imports the source data offline. Cloudflare Pages serves the resulting files directly from `dist/`. Ranking and sales calculations run in the browser. SQLite is used only by a release check.
+Site Scout is a static app built with HTML, CSS, and JavaScript modules. Python imports the source data offline. GitHub Pages serves the resulting files directly from `dist/`. Ranking and sales calculations run in the browser. SQLite is used only by a release check.
 
 ```mermaid
 flowchart LR
     Sources[Overture and other sources] --> Import[Offline imports and validation]
     Import --> Snapshot[Static pages and JSON snapshots]
-    Snapshot --> CDN[Cloudflare Pages]
+    Snapshot --> CDN[GitHub Pages]
     CDN --> App[Explorer, Build notes, and launch brief]
     App --> Storage[Browser storage]
 ```
@@ -30,18 +30,18 @@ flowchart LR
 - **Estimate reach** on the Overture street network using Census block populations and scheduled GRTC service. The walk, drive, and bus signals have 45%, 35%, and 20% weights. Population estimates can overlap by mode. See the [access extractor](../scripts/extract_access.py) and [snapshot](../dist/data/access.json).
 - **Compare sales** by subtracting order costs and channel fees, then deducting the selected monthly rent once. Money calculations use integer cents. Cash due at signing is separate. The demand log compares the latest two measured days against a target and keeps actual counts separate from example sales.
 
-The ranking helps choose which spaces to visit. Zoning, traffic, and neighborhood context sit alongside the score. [See the ranking example](https://site-scout-richmond.pages.dev/process.html#rank-proof)
+The ranking helps choose which spaces to visit. Zoning, traffic, and neighborhood context sit alongside the score. [See the ranking example](https://alex-kamenev.github.io/site-scout/process.html#rank-proof)
 
 ## Data failure and storage
 
 - The explorer requests 11 data files. Build notes requests the four ranking inputs. The launch brief requests listings and zoning, and adds mapped places for a catalog business type.
 - The loader checks response type and size, times out requests after eight seconds, and validates each snapshot. Invalid listings fall back to the bundled dated catalog. Missing places or street geometry leave the remaining features usable. [Outage checks](../scripts/test-data-outages.mjs)
 - Test results stay in local browser storage. Comparison and lease inputs stay in the tab session. The optional browser model picks a preset ad. The app validates its choice and keeps notes on the page.
-- Source links are restricted to approved HTTPS hosts. The production content security policy allows same-origin assets and blocks form submissions and framing. [Response headers](../dist/_headers)
+- Source links are restricted to approved HTTPS hosts. Each page carries a content security policy that allows same-origin assets and blocks form submissions. GitHub Pages does not send custom response headers, so [`_headers`](../dist/_headers), which also blocks framing, applies only on a host that reads it.
 
 ## Publish and roll back
 
-The release is a direct upload to the existing Cloudflare Pages project. [Release commands, smoke assertions, and rollback](release.md)
+A [GitHub Actions workflow](../.github/workflows/pages.yml) runs the release checks and publishes `dist/` without a build step. [Release commands, smoke assertions, and rollback](release.md)
 
 ## What changes at scale
 

@@ -2,7 +2,7 @@
 
 Site Scout helps small business owners find a storefront in Richmond, understand what it would cost to operate there, and test local demand before signing a lease.
 
-[Open the live app](https://site-scout-richmond.pages.dev/)
+[Open the live app](https://alex-kamenev.github.io/site-scout/)
 
 ## Why I built it
 
@@ -32,6 +32,6 @@ The app lives in [`dist/`](dist/). Data imports and checks live in [`scripts/`](
 
 ## Release checks
 
-[Run the local checks, deploy, and smoke-test production](docs/release.md).
+Every push to `main` runs the checks and publishes `dist/` to GitHub Pages. [Run the checks locally, release, and roll back](docs/release.md).
 
 [Architecture](docs/architecture.md) · [Data sources](docs/data-sources.md) · [Roadmap](ROADMAP.md)

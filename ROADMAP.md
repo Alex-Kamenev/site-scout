@@ -4,13 +4,13 @@
 
 ## Today
 
-Cloudflare Pages serves a single Richmond-area bundle. Data imports and checks run offline. The browser handles scoring, comparisons, and locally saved test results. Releases are uploaded manually and checked at the [public URL](https://site-scout-richmond.pages.dev/).
+GitHub Pages serves a single Richmond-area bundle. Data imports and checks run offline. The browser handles scoring, comparisons, and locally saved test results. A push to `main` runs the [release checks](docs/release.md) and publishes to the [public URL](https://alex-kamenev.github.io/site-scout/).
 
 ## What I'd add, in order
 
 | Trigger | Change | How I'd verify it |
 | --- | --- | --- |
-| Frequent releases | Run the [release checks](docs/release.md) in CI, then smoke the candidate URL and run the storefront flow in a browser. | The comparison reproduces the reference result. A broken route, malformed snapshot, or lost selection blocks the release. |
+| Frequent releases | Smoke the candidate URL in CI and run the storefront flow in a browser before publishing. | The comparison reproduces the reference result. A broken route, malformed snapshot, or lost selection blocks the release. |
 | Regular source refreshes | Publish immutable files by market and release. Put source date, size, schema version, and checksum in a manifest. Keep a pointer to the current passing release. | A bad snapshot stays unpublished. Rollback restores a matching set of pages and data. Alert on failed production probes and stale sources. |
 | More markets or slower devices | Load only the selected market's data. Cache public results by release, market, business type, and radius. Split map data by view only if download or pan measurements justify it. | Measure cold and warm loads on a laptop and a mid-range phone. Track time to a usable map and pan and filter latency. Check modeled travel against a sample of independent routes before a new market launches. |
 | Demand for shared plans | Keep maps on the CDN. Add managed sign-in, a stateless API behind a load balancer, and Postgres with bounded connection pools. Run imports in a background queue with retries keyed by source and release. | Load-test API latency, failures, and DB connection use. Test owner isolation, session expiry, revocation, duplicate count writes, and deletion. |

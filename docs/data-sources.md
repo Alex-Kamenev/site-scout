@@ -13,7 +13,7 @@ The demo reads dated JSON snapshots from [dist/data](../dist/data/). Each snapsh
 | [Neighborhoods](../dist/data/demographics.json) and [taxes](../dist/data/taxes.json) | 2020–2024 ACS tract estimates and dated Richmond, Hanover, and Virginia rates. | Tract estimates describe the area around the address. Rates depend on jurisdiction and business activity. |
 | [Business history](../dist/data/history.json) | Richmond BLS QCEW establishment counts, a sample of local opening and closure reports, and national BLS survival figures. | Local reports give dated examples. The national figures cover broader industries. |
 
-See [methods in the demo](https://site-scout-richmond.pages.dev/#methods) for how these inputs affect the comparison. Order volumes, prices, and most costs start as editable examples.
+See [methods in the demo](https://alex-kamenev.github.io/site-scout/#methods) for how these inputs affect the comparison. Order volumes, prices, and most costs start as editable examples.
 
 ## Refresh a snapshot
 
