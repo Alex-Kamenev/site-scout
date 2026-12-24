@@ -70,7 +70,7 @@ for (const filename of ['index.html', 'brief.html', 'process.html']) {
   const html = (await read(filename)).toString();
   assert.ok(html.includes(`http-equiv="Content-Security-Policy" content="${csp}"`));
   assert.match(html, /rel="icon"[^>]+href="assets\/scout-icon\.png"/);
-  assert.match(html, /property="og:image" content="https:\/\/site-scout-richmond\.pages\.dev\/assets\/site-scout-share\.jpg"/);
+  assert.match(html, /property="og:image" content="https:\/\/alex-kamenev\.github\.io\/site-scout\/assets\/site-scout-share\.jpg"/);
   assert.doesNotMatch(html, /(?:src|href)=["'](?:https?:)?\/\/[^"']+\.(?:mjs|js|css)["']|<script\b[^>]*>\s*[^<]|[—]/i);
 }
 assert.ok(headers.includes(`Content-Security-Policy: ${csp}; frame-ancestors 'none'`));
